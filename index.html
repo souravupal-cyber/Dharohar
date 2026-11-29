@@ -184,4 +184,107 @@
   </p>
 </footer>
 <!-- END PART 3C -->
+<div id="authModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:8px; color:var(--gold);">Secure OTP Verification</h3>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Enter your Gmail address (Max 15 OTPs/day firewall active).</p>
+    <label>Email Address</label>
+    <input type="email" id="loginEmail" placeholder="name@gmail.com" />
+    <div class="consent-row">
+      <input type="checkbox" id="otpConsent" />
+      <span>I consent to use my email for OTP login &amp; order updates as per Indian DPDP Act 2023 (<a style="color:var(--gold);" onclick="openPrivacyModal()">Privacy Policy</a>).</span>
+    </div>
+    <button id="sendOtpBtn" class="btn btn-primary" onclick="sendEmailOTP()">Send OTP</button>
+    <div id="otpVerifySection" class="hidden" style="margin-top:14px;">
+      <label>Enter 6-Digit OTP</label>
+      <input type="text" id="otpCode" maxlength="6" placeholder="123456" />
+      <button id="verifyOtpBtn" class="btn btn-primary" onclick="verifyEmailOTP()">Verify &amp; Login</button>
+    </div>
+    <button class="btn btn-outline" onclick="closeModal('authModal')">Close</button>
+  </div>
+</div>
+<!-- END PART 4A1 -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-box">
+    <h3 id="chkTitle" style="color:var(--gold); margin-bottom:10px;">Order Checkout</h3>
+    <div id="vipActiveBanner" class="hidden" style="background:rgba(16,185,129,0.15); border:1px solid var(--green); color:#a7f3d0; padding:8px; border-radius:8px; font-size:0.8rem; margin-bottom:8px;">
+      Royal VIP Active: Express Delivery is 100% FREE (Rs. 0) for you.
+    </div>
+    <label>Quantity (Sets)</label>
+    <input type="number" id="chkQty" value="1" min="1" max="100" oninput="recalcTotal()" />
+    <label>Delivery Speed</label>
+    <select id="chkSpeed" onchange="recalcTotal()">
+      <option value="standard">Standard Delivery (4-7 Days) &mdash; FREE (Rs. 0)</option>
+      <option value="fast">Express Fast Delivery (1-2 Days) &mdash; Dynamic / VIP Free</option>
+    </select>
+    <label>Full Name</label>
+    <input type="text" id="chkName" placeholder="Enter your full name" />
+    <label>Mobile Number (10 Digits)</label>
+    <input type="tel" id="chkPhone" maxlength="10" placeholder="9876543210" />
+    <label>Complete Shipping Address with Pincode</label>
+    <textarea id="chkAddress" rows="2" placeholder="House no, Street, City, State, Pincode"></textarea>
+    <label>Payment Method</label>
+    <select id="chkPayMethod" onchange="togglePaymentBox()">
+      <option value="upi_gateway">Dharohar Direct UPI Gateway (Instant QR)</option>
+      <option value="cod">Cash on Delivery (Call Verification Required)</option>
+    </select>
+    <div class="summary-box">
+      <div class="summary-row"><span>Item Total:</span><span id="sumItem">Rs. 0</span></div>
+      <div class="summary-row"><span>Delivery Charge:</span><span id="sumDel">Rs. 0</span></div>
+      <hr style="border-color:var(--border); margin:6px 0;" />
+      <div class="summary-row" style="font-weight:800; color:var(--gold); font-size:1.05rem;">
+        <span>Total Payable:</span><span id="sumTotal">Rs. 0</span>
+      </div>
+    </div>
+    <div id="upiBox">
+      <div class="qr-box">
+        <p style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">Scan &amp; Pay Exact Amount via Any UPI App</p>
+        <img id="upiQrImg" src="" alt="UPI QR" style="width:165px; height:165px;" />
+        <p id="upiIdDisplay" style="font-size:0.8rem; font-weight:700; margin-top:4px;"></p>
+      </div>
+      <label>12-Digit UPI UTR / Transaction ID (Required)</label>
+      <input type="text" id="chkUtr" maxlength="20" placeholder="Example: 432198765432" />
+    </div>
+    <div class="consent-row">
+      <input type="checkbox" id="chkConsent" />
+      <span>I agree to share my name, phone, and address solely for order delivery under DPDP Act 2023.</span>
+    </div>
+    <button id="placeOrderBtn" class="btn btn-primary" onclick="submitSecureOrder()">Confirm &amp; Place Order</button>
+    <button class="btn btn-outline" onclick="closeModal('checkoutModal')">Cancel</button>
+  </div>
+</div>
+<!-- END PART 4A2 -->
+<div id="vipModal" class="modal">
+  <div class="modal-box">
+    <h3 id="vipPlanTitle" style="color:var(--gold); margin-bottom:8px;">Activate VIP Pass</h3>
+    <div class="qr-box">
+      <p style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">Scan &amp; Pay Membership Amount</p>
+      <img id="vipQrImg" src="" alt="VIP QR" style="width:165px; height:165px;" />
+      <p id="vipAmountText" style="font-weight:800; margin-top:4px;"></p>
+    </div>
+    <label>Enter 12-Digit UPI UTR Number</label>
+    <input type="text" id="vipUtrInput" maxlength="20" placeholder="432198765432" />
+    <button class="btn btn-primary" onclick="submitVipRequest()">Submit VIP Activation</button>
+    <button class="btn btn-outline" onclick="closeModal('vipModal')">Cancel</button>
+  </div>
+</div>
+<div id="ordersModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:10px; color:var(--gold);">My Personal Orders</h3>
+    <div id="myOrdersList">Loading...</div>
+    <button class="btn btn-outline" onclick="closeModal('ordersModal')">Close</button>
+  </div>
+</div>
+<div id="privacyModal" class="modal">
+  <div class="modal-box">
+    <h3 style="color:var(--gold); margin-bottom:8px;">Privacy Policy &amp; DPDP Act 2023</h3>
+    <div class="summary-box" style="font-size:0.82rem; line-height:1.5; color:var(--muted);">
+      <p><strong>1. Data Collection:</strong> We only collect your Email, Name, Mobile Number, and Shipping Address strictly for order delivery.</p><br/>
+      <p><strong>2. Strict Privacy &amp; RLS:</strong> Your data is protected by Row-Level Security (RLS). No unauthorized user can view your records.</p><br/>
+      <p><strong>3. Grievance Officer &amp; Data Deletion:</strong> To request data deletion or raise a concern, contact: <strong>souravupal@gmail.com</strong> (Response within 48 hours).</p>
+    </div>
+    <button class="btn btn-primary" onclick="closeModal('privacyModal')">I Understand</button>
+  </div>
+</div>
+<!-- END PART 4B -->
 
