@@ -107,4 +107,81 @@
   <body>
 <canvas id="emberCanvas"></canvas>
 <div id="preloader">
- 
+   <svg class="loader-flame" viewBox="0 0 64 64" fill="none">
+    <path d="M32 6C32 6 46 20 46 33C46 40.7 39.7 47 32 47C24.3 47 18 40.7 18 33C18 20 32 6 32 6Z" fill="url(#goldGrad)"/>
+    <path d="M14 48H50L44 56H20L14 48Z" fill="#e5b869"/>
+    <defs>
+      <linearGradient id="goldGrad" x1="18" y1="6" x2="46" y2="47" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ffe09e"/><stop offset="1" stop-color="#c7933e"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <p style="color:var(--gold); letter-spacing:3px; font-size:0.85rem; margin-top:10px; font-weight:800;">DHAROHAR CLASSIC</p>
+</div>
+<header>
+  <div class="brand-wrap">
+    <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+      <path d="M32 6C32 6 46 20 46 33C46 40.7 39.7 47 32 47C24.3 47 18 40.7 18 33C18 20 32 6 32 6Z" fill="#e5b869"/>
+      <path d="M14 48H50L44 56H20L14 48Z" fill="#ffe09e"/>
+    </svg>
+    <div class="brand-title">DHAROHAR CLASSIC</div>
+  </div>
+  <div class="nav-btns">
+    <button onclick="openMyOrders()">Orders</button>
+    <button id="authBtn" class="gold" onclick="openAuthModal()">Login / OTP</button>
+    <button id="adminBtn" onclick="openAdminPanel()">Vault</button>
+  </div>
+</header>
+<!-- END PART 3B -->
+<div class="container">
+  <div class="hero">
+    <h1>Timeless Heritage, Delivered With Trust</h1>
+    <p>Authentic collections with zero hidden fees, bank-grade security, and Free Standard Delivery across India.</p>
+    <div class="trust-pills">
+      <span class="pill">DPDP Act 2023 Compliant</span>
+      <span class="pill">Free Standard Delivery</span>
+      <span class="pill">Instant Direct UPI Gateway</span>
+    </div>
+  </div>
+  <div class="sec-title">Authentic Collection</div>
+  <div id="productGrid" class="grid">Loading products...</div>
+  <div id="siteAdSlot" class="ad-slot">
+    <span style="font-size:0.7rem; color:var(--sky); text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Sponsored Partner</span>
+    <h4 id="adTitleText" style="margin:6px 0; color:var(--text); font-weight:700;">Dharohar Royal Showcase &mdash; Special Event &amp; Temple Supplies</h4>
+    <a id="adTargetLink" href="#" target="_blank" style="color:var(--gold); font-size:0.82rem; font-weight:700; text-decoration:none;">Explore Partner Offer &rarr;</a>
+  </div>
+  <div class="sec-title">Royal VIP Passes (100% Free Express Delivery + Ad-Free)</div>
+  <div class="grid">
+    <div class="vip-card">
+      <span class="vip-badge">30 DAYS PASS</span>
+      <h3>Silver Heritage</h3>
+      <div class="price">Rs. 151</div>
+      <p style="font-size:0.82rem; color:var(--muted);">Free Express Delivery on all orders + Ad-Free browsing for 1 month.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Silver (151)', 151)">Activate Silver</button>
+    </div>
+    <div class="vip-card">
+      <span class="vip-badge">90 DAYS PASS &bull; POPULAR</span>
+      <h3>Gold Royal</h3>
+      <div class="price">Rs. 251</div>
+      <p style="font-size:0.82rem; color:var(--muted);">3 Months Free Express Delivery + Ad-Free + Early Stock Access.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Gold (251)', 251)">Activate Gold</button>
+    </div>
+    <div class="vip-card">
+      <span class="vip-badge">365 DAYS PASS &bull; BEST VALUE</span>
+      <h3>Platinum Maharaja</h3>
+      <div class="price">Rs. 501</div>
+      <p style="font-size:0.82rem; color:var(--muted);">Full 1 Year Free Express Delivery + Ad-Free + Priority Dispatch.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Platinum (501)', 501)">Activate Platinum</button>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>&copy; 2026 Dharohar Classic. All Rights Reserved.</p>
+  <p style="margin-top:6px;">
+    <a onclick="openPrivacyModal()">Privacy Policy (DPDP Act 2023)</a> |
+    <a onclick="openPrivacyModal()">Terms &amp; Refund Policy</a> |
+    <a onclick="openPrivacyModal()">Data Deletion Request</a>
+  </p>
+</footer>
+<!-- END PART 3C -->
+
