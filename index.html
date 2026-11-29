@@ -1,915 +1,592 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dharohar — Handcrafted Clay & Terracotta</title>
-<meta name="description" content="Dharohar: handcrafted clay diyas, terracotta and bamboo decor, and serveware.">
-<meta name="theme-color" content="#C85A32">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="icon" type="image/png" href="/icon.png">
-<link rel="apple-touch-icon" href="/icon.png">
-<style>
-:root{--beige:#F5EFE8;--sand:#EADFD2;--paper:#FCFAF7;--terra:#C85A32;--terra-d:#A5441F;--char:#2B2826;--mute:rgba(43,40,38,.62);--line:rgba(43,40,38,.13);--shadow:0 10px 30px rgba(43,40,38,.14)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--beige);color:var(--char);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
-body.lock{overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-input,select,textarea{font:inherit;color:inherit}
-img{max-width:100%;display:block}
-a{color:var(--terra-d)}
-.serif{font-family:Georgia,"Times New Roman",serif}
-.muted{color:var(--mute);font-size:.88rem}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row.between{justify-content:space-between}
-.row.end{justify-content:flex-end}
-#splash{position:fixed;inset:0;z-index:9999;background:var(--beige);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:splashOut .25s ease .45s forwards}
-#splash .sl{font-family:Georgia,serif;letter-spacing:.34em;font-weight:700;font-size:1.5rem;color:var(--char);padding-left:.34em}
-@keyframes splashOut{to{opacity:0;visibility:hidden}}
-.hdr{position:sticky;top:0;z-index:50;background:rgba(245,239,232,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.3em;font-size:1.15rem;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:8px 0}
-.hdr-act{display:flex;gap:6px}
-.ibtn{position:relative;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;font-size:.88rem}
-.ibtn:hover{background:var(--sand)}
-.ibtn svg{width:22px;height:22px;stroke:var(--char);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.badge{position:absolute;top:0;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--terra);color:var(--paper);font-size:.7rem;font-weight:700;display:none;align-items:center;justify-content:center}
-.badge.on{display:flex}
-#banner{display:none;background:var(--char);color:var(--paper);text-align:center;font-size:.85rem;padding:8px 14px}
-#banner.on{display:block}
-.hero{padding:30px 16px 8px;text-align:center}
-.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--terra-d);font-weight:600}
-.hero h1{font-family:Georgia,serif;font-size:clamp(1.7rem,5.5vw,2.7rem);line-height:1.2;margin:8px 0 10px;font-weight:600}
-.hero p{max-width:520px;margin:0 auto;color:var(--mute)}
-.search{position:relative;max-width:520px;margin:18px auto 0}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2}
-.search input{width:100%;padding:13px 16px 13px 42px;border:1px solid var(--line);border-radius:999px;background:var(--paper);outline:none}
-.search input:focus,.inp:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(200,90,50,.15)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:18px 16px 6px;scrollbar-width:none;justify-content:flex-start}
-.cats::-webkit-scrollbar{display:none}
-@media(min-width:700px){.cats{justify-content:center}}
-.cat{flex:none;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.9rem;white-space:nowrap}
-.cat.on{background:var(--char);border-color:var(--char);color:var(--paper)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:16px 0 50px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.cimg{aspect-ratio:1/1;background:var(--sand);overflow:hidden}
-.cimg img{width:100%;height:100%;object-fit:cover}
-.card.oos .cimg{opacity:.55}
-.cb{padding:12px 14px 14px}
-.ccat{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-d)}
-.cb h3{font-family:Georgia,serif;font-size:1rem;font-weight:600;margin:3px 0 8px;line-height:1.3}
-.crow{display:flex;justify-content:space-between;align-items:center}
-.crow b{font-size:1.02rem}
-.add{width:34px;height:34px;border-radius:50%;background:var(--terra);color:var(--paper);font-size:1.3rem;line-height:1}
-.add:disabled{background:var(--sand);color:var(--mute);cursor:not-allowed}
-.empty{grid-column:1/-1;text-align:center;padding:50px 16px;color:var(--mute)}
-.sk{background:linear-gradient(90deg,var(--sand),var(--paper),var(--sand));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:16px;aspect-ratio:3/4}
-@keyframes sk{to{background-position:-200% 0}}
-footer{text-align:center;padding:26px 16px 40px;color:var(--mute);font-size:.82rem;border-top:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--terra);color:var(--paper);padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;transition:background .15s}
-.btn:hover{background:var(--terra-d)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.ghost{background:transparent;color:var(--char);border:1px solid var(--char)}
-.btn.ghost:hover{background:var(--sand)}
-.btn.dark{background:var(--char)}
-.btn.dark:hover{background:#000}
-.btn.block{width:100%}
-.btn.sm{padding:8px 14px;font-size:.82rem}
-.lnk{color:var(--terra-d);font-size:.82rem;text-decoration:underline}
-.inp{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);outline:none}
-.inp.sm{padding:8px 10px;font-size:.85rem;width:auto;max-width:100%}
-textarea.inp{resize:vertical}
-.fld{display:block;margin-bottom:12px}
-.fld>span{display:block;font-size:.8rem;font-weight:600;margin-bottom:5px}
-.err{color:var(--terra-d);font-size:.87rem;font-weight:600;margin:6px 0 10px;min-height:1px}
-.sec{font-family:Georgia,serif;font-size:1.02rem;margin:18px 0 10px}
-.chip{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.74rem;font-weight:600;background:var(--sand);color:var(--char);white-space:nowrap}
-.chip.ok,.chip.dark{background:var(--char);color:var(--paper)}
-.chip.warn{background:var(--terra-d);color:var(--paper)}
-.chip.line{background:transparent;border:1px solid var(--line)}
-.mback{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.5);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s}
-.mback.in{opacity:1}
-.msheet{background:var(--beige);width:100%;max-width:520px;max-height:92vh;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(16px);transition:transform .22s;box-shadow:var(--shadow)}
-.mback.in .msheet{transform:none}
-.mback.drawer{justify-content:flex-end;align-items:stretch;padding:0}
-.drawer .msheet{max-width:440px;max-height:none;height:100%;border-radius:0;transform:translateX(40px)}
-.mback.full{padding:0}
-.full .msheet{max-width:1100px;max-height:none;height:100%;border-radius:0}
-@media(max-width:640px){.mback{align-items:flex-end;padding:0}.msheet{border-radius:20px 20px 0 0;max-height:94vh}.mback.drawer,.mback.full{align-items:stretch}}
-.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);flex:none}
-.mh h3{font-size:1.15rem;font-weight:600}
-.x{width:34px;height:34px;border-radius:50%;background:var(--sand);font-size:.95rem}
-.mb{flex:1;overflow-y:auto;padding:16px 18px;-webkit-overflow-scrolling:touch}
-.mf{flex:none;padding:14px 18px;border-top:1px solid var(--line);background:var(--paper);display:grid;gap:10px}
-.pm-img{aspect-ratio:1/1;max-height:340px;width:100%;object-fit:cover;background:var(--sand)}
-.pm-price{font-size:1.4rem;font-weight:700;margin:6px 0}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
-.qty button{width:38px;height:38px;font-size:1.2rem}
-.qty span{min-width:32px;text-align:center;font-weight:600}
-.qty.sm button{width:30px;height:30px}
-.pm-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.bl{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.bl img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:var(--sand)}
-.bl-i{flex:1;display:grid;gap:3px;align-content:start}
-.bl-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
-.sum-l{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:4px 0}
-.sum-t{display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
-.pay-opts{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
-.po{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
-.po input{margin-top:4px;accent-color:var(--terra)}
-.po small{display:block;color:var(--mute);font-size:.74rem}
-.po:has(input:checked){border-color:var(--terra);box-shadow:0 0 0 2px rgba(200,90,50,.18)}
-.upi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin-bottom:10px}
-.upi.off{display:none}
-.qr{width:200px;height:200px;margin:8px auto;border-radius:10px;background:#fff;padding:6px;object-fit:contain}
-.upi-id{font-weight:700;letter-spacing:.02em;word-break:break-all}
-.upi .row{justify-content:center;margin:8px 0}
-.upi .note{font-size:.8rem;color:var(--mute);margin:6px 0 10px}
-.bank-box{text-align:left;background:var(--beige);border-radius:10px;padding:10px 12px;font-size:.85rem;margin:8px 0}
-.bank-box div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line)}
-.bank-box div:last-child{border-bottom:none}
-.prog{position:relative;padding:8px 0}
-.bar{position:absolute;top:50%;left:14px;right:14px;height:4px;background:var(--sand);border-radius:4px;transform:translateY(-50%)}
-.bar i{display:block;height:100%;background:var(--terra);border-radius:4px;transition:width .5s}
-.dots{position:relative;display:flex;justify-content:space-between}
-.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.76rem;font-weight:700;background:var(--paper);border:2px solid var(--sand);color:var(--mute);flex:none;position:relative;z-index:1}
-.dot.done{background:var(--terra);border-color:var(--terra);color:var(--paper)}
-.dot.cur{border-color:var(--terra);color:var(--terra-d);box-shadow:0 0 0 4px rgba(200,90,50,.18)}
-.dot.issue{background:var(--char);border-color:var(--char);color:var(--paper)}
-.tl{list-style:none;margin-top:12px}
-.tl li{display:flex;gap:12px;padding-bottom:14px;position:relative}
-.tl li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--sand)}
-.tl li.done:not(:last-child)::before{background:var(--terra)}
-.tl li.todo{opacity:.5}
-.tl b{display:block;font-size:.92rem}
-.tl small{color:var(--mute);font-size:.8rem}
-.lookup{display:flex;gap:8px;margin-bottom:14px}
-.oc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.oc-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:8px}
-.oc ul.items{list-style:none;font-size:.88rem;margin:8px 0}
-.oc ul.items li{display:flex;justify-content:space-between;gap:10px}
-.oc-cur{font-weight:600;margin:6px 0 2px;font-size:.92rem}
-.oc-cust{font-size:.88rem;margin:6px 0;word-break:break-word}
-.oc-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.utr{font-family:monospace;background:var(--sand);padding:2px 8px;border-radius:6px;font-size:.85rem}
-.dtabs{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;border-bottom:1px solid var(--line);flex:none}
-.dtabs button{padding:8px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:.88rem;white-space:nowrap}
-.dtabs button.on{background:var(--char);color:var(--paper);border-color:var(--char)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:1.3rem;font-family:Georgia,serif}
-.stat span{font-size:.7rem;color:var(--mute)}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.filters .cat{padding:6px 12px;font-size:.8rem}
-.pr{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
-.pr img{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none;background:var(--sand)}
-.pr .pi{flex:1;min-width:0}
-.pr .pi b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pe-img{width:120px;height:120px;border-radius:12px;object-fit:cover;background:var(--sand)}
-.chk{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:.92rem}
-.chk input{accent-color:var(--terra);width:18px;height:18px}
-.grid2{display:grid;gap:14px}
-@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--char);color:var(--paper);padding:11px 20px;border-radius:999px;font-size:.9rem;z-index:500;opacity:0;pointer-events:none;transition:all .25s;max-width:90vw;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-.ok-ic{width:56px;height:56px;border-radius:50%;background:var(--terra);color:var(--paper);display:grid;place-items:center;font-size:1.7rem;margin:0 auto 10px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <title>Dharohar Classic — Royal Heritage &amp; Authentic Store</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --bg: #07090e; --card: rgba(18, 22, 33, 0.85); --border: rgba(229, 184, 105, 0.25);
+      --gold: #e5b869; --gold-bright: #ffe09e; --sky: #38bdf8;
+      --text: #f8fafc; --muted: #94a3b8; --green: #10b981; --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; padding-bottom: 90px; }
+    #emberCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #161d31 0%, #07090e 75%);
+    }
+    #preloader {
+      position: fixed; inset: 0; background: #05070b; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.fade-out { opacity: 0; visibility: hidden; }
+    .loader-flame { width: 54px; height: 54px; animation: pulseGlow 1.2s infinite alternate; }
+    @keyframes pulseGlow {
+      from { transform: scale(0.95); filter: drop-shadow(0 0 8px var(--gold)); }
+      to { transform: scale(1.08); filter: drop-shadow(0 0 22px var(--gold-bright)); }
+    }
+    /* END PART 1 */
+        header {
+      position: sticky; top: 0; z-index: 50; background: rgba(7, 9, 14, 0.88);
+      backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+      padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-title {
+      font-size: 1.1rem; font-weight: 900; letter-spacing: 1.2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-btns button {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 9px; font-size: 0.78rem; cursor: pointer; margin-left: 4px;
+      transition: all 0.25s ease;
+    }
+    .nav-btns button:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .nav-btns button.gold { background: linear-gradient(135deg, var(--gold), #c7933e); color: #000; font-weight: 800; border: none; }
+    .hero {
+      max-width: 980px; margin: 18px auto 10px; padding: 26px 20px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(229,184,105,0.12), rgba(56,189,248,0.06));
+      border: 1px solid var(--border); text-align: center;
+    }
+    .hero h1 { font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; color: var(--gold-bright); }
+    .hero p { font-size: 0.9rem; color: var(--muted); max-width: 600px; margin: 0 auto 12px; }
+    .trust-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 0.75rem; }
+    .pill { background: rgba(0,0,0,0.45); border: 1px solid var(--border); padding: 4px 10px; border-radius: 20px; color: var(--gold); }
+    .container { max-width: 980px; margin: 0 auto; padding: 14px 18px; }
+    .sec-title { font-size: 1.1rem; font-weight: 800; color: var(--gold); margin: 18px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      backdrop-filter: blur(12px); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover { transform: translateY(-5px) scale(1.01); border-color: var(--gold); box-shadow: 0 12px 30px rgba(229, 184, 105, 0.16); }
+    .card img { width: 100%; height: 210px; object-fit: cover; background: #111622; }
+    .card-body { padding: 15px; }
+    .price { font-size: 1.25rem; font-weight: 900; color: var(--gold-bright); margin: 6px 0; }
+    .stock { font-size: 0.8rem; color: var(--green); font-weight: 600; }
+    .stock.out { color: var(--red); }
+    .btn { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 800; cursor: pointer; margin-top: 10px; font-size: 0.92rem; transition: all 0.25s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), #f3cb7d, var(--gold)); background-size: 200% auto; color: #000; }
+    .btn-primary:hover:not(:disabled) { background-position: right center; box-shadow: 0 0 16px rgba(229,184,105,0.45); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .vip-card { background: linear-gradient(145deg, rgba(24,29,44,0.9), rgba(12,15,24,0.95)); border: 1px solid var(--gold); border-radius: 16px; padding: 16px; text-align: center; }
+    .vip-badge { display: inline-block; background: rgba(229,184,105,0.18); color: var(--gold-bright); padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 6px; }
+    .ad-slot { margin: 22px 0; padding: 16px; border-radius: 14px; text-align: center; background: rgba(56, 189, 248, 0.07); border: 1px dashed rgba(56, 189, 248, 0.4); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .modal.active { display: flex; }
+    .modal-box { background: #111520; border: 1px solid var(--gold); border-radius: 18px; width: 100%; max-width: 460px; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    input, textarea, select { width: 100%; padding: 10px 12px; margin: 6px 0 12px; border-radius: 9px; background: #07090e; border: 1px solid var(--border); color: var(--text); font-size: 0.92rem; }
+    label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .consent-row { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 12px; font-size: 0.78rem; color: var(--muted); }
+    .consent-row input { width: auto; margin-top: 3px; }
+    .summary-box { background: #07090e; border: 1px solid var(--border); padding: 12px; border-radius: 10px; margin: 10px 0; font-size: 0.88rem; }
+    .summary-row { display: flex; justify-content: space-between; margin: 5px 0; }
+    .qr-box { text-align: center; background: #fff; color: #000; padding: 14px; border-radius: 12px; margin: 10px 0; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .badge-pending { background: #78350f; color: #fde68a; }
+    .badge-verified { background: #064e3b; color: #a7f3d0; }
+    .alert-banner { background: rgba(239,68,68,0.15); border: 1px solid var(--red); color: #fca5a5; padding: 10px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; }
+    footer { text-align: center; padding: 22px 16px; border-top: 1px solid var(--border); margin-top: 30px; font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--gold); text-decoration: none; margin: 0 8px; cursor: pointer; }
+    .hidden { display: none !important; }
+  </style>
 </head>
-<body>
-<div id="splash" aria-hidden="true">
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M10 38h44a22 18 0 0 1-44 0z" fill="#C85A32"/><ellipse cx="32" cy="38" rx="22" ry="4" fill="#A5441F"/><path d="M32 12c6 7 6 13 0 18-6-5-6-11 0-18z" fill="#C85A32"/></svg>
-<div class="sl">DHAROHAR</div>
+<!-- END PART 2 -->
+  <body>
+<canvas id="emberCanvas"></canvas>
+<div id="preloader">
+  <svg class="loader-flame" viewBox="0 0 64 64" fill="none">
+    <path d="M32 6C32 6 46 20 46 33C46 40.7 39.7 47 32 47C24.3 47 18 40.7 18 33C18 20 32 6 32 6Z" fill="url(#goldGrad)"/>
+    <path d="M14 48H50L44 56H20L14 48Z" fill="#e5b869"/>
+    <defs>
+      <linearGradient id="goldGrad" x1="18" y1="6" x2="46" y2="47" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ffe09e"/><stop offset="1" stop-color="#c7933e"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <p style="color:var(--gold); letter-spacing:3px; font-size:0.85rem; margin-top:10px; font-weight:800;">DHAROHAR CLASSIC</p>
 </div>
-<script>setTimeout(function(){var s=document.getElementById('splash');if(s&&s.parentNode){s.parentNode.removeChild(s);}},700);</script>
-
-<header class="hdr">
-<div class="wrap hdr-in">
-<div id="logo" class="logo">DHAROHAR</div>
-<div class="hdr-act">
-<button class="ibtn" data-act="open-orders" aria-label="My orders">
-<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>My Orders</span>
-</button>
-<button class="ibtn" data-act="open-bag" aria-label="Shopping bag">
-<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="badge" class="badge">0</span>
-</button>
-</div>
-</div>
+<header>
+  <div class="brand-wrap">
+    <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+      <path d="M32 6C32 6 46 20 46 33C46 40.7 39.7 47 32 47C24.3 47 18 40.7 18 33C18 20 32 6 32 6Z" fill="#e5b869"/>
+      <path d="M14 48H50L44 56H20L14 48Z" fill="#ffe09e"/>
+    </svg>
+    <div class="brand-title">DHAROHAR CLASSIC</div>
+  </div>
+  <div class="nav-btns">
+    <button onclick="openMyOrders()">Orders</button>
+    <button id="authBtn" class="gold" onclick="openAuthModal()">Login / OTP</button>
+    <button id="adminBtn" onclick="openAdminPanel()">Vault</button>
+  </div>
 </header>
-<div id="banner" role="status"></div>
-
-<main>
-<section class="hero">
-<p class="eyebrow" id="heroEye">Handcrafted with care</p>
-<h1 id="heroTitle">Light a little heritage<br>into your home</h1>
-<p id="heroSub">Authentic handcrafted pieces delivered safely to your doorstep.</p>
-<div class="search">
-<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-<input id="search" type="search" placeholder="Search handcrafted items…" autocomplete="off" aria-label="Search products">
+<div class="container">
+  <div class="hero">
+    <h1>Timeless Heritage, Delivered With Trust</h1>
+    <p>Authentic collections with zero hidden fees, bank-grade security, and Free Standard Delivery across India.</p>
+    <div class="trust-pills">
+      <span class="pill">DPDP Act 2023 Compliant</span>
+      <span class="pill">Free Standard Delivery</span>
+      <span class="pill">Instant Direct UPI Gateway</span>
+    </div>
+  </div>
+  <div class="sec-title">Authentic Collection</div>
+  <div id="productGrid" class="grid">Loading products...</div>
+  <div id="siteAdSlot" class="ad-slot">
+    <span style="font-size:0.7rem; color:var(--sky); text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Sponsored Partner</span>
+    <h4 id="adTitleText" style="margin:6px 0; color:var(--text); font-weight:700;">Dharohar Royal Showcase — Special Event &amp; Temple Supplies</h4>
+    <a id="adTargetLink" href="#" target="_blank" style="color:var(--gold); font-size:0.82rem; font-weight:700; text-decoration:none;">Explore Partner Offer &rarr;</a>
+  </div>
+  <div class="sec-title">Royal VIP Passes (100% Free Express Delivery + Ad-Free)</div>
+  <div class="grid">
+    <div class="vip-card">
+      <span class="vip-badge">30 DAYS PASS</span>
+      <h3>Silver Heritage</h3>
+      <div class="price">Rs. 151</div>
+      <p style="font-size:0.82rem; color:var(--muted);">Free Express Delivery on all orders + Ad-Free browsing for 1 month.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Silver (151)', 151)">Activate Silver</button>
+    </div>
+    <div class="vip-card">
+      <span class="vip-badge">90 DAYS PASS &bull; POPULAR</span>
+      <h3>Gold Royal</h3>
+      <div class="price">Rs. 251</div>
+      <p style="font-size:0.82rem; color:var(--muted);">3 Months Free Express Delivery + Ad-Free + Early Stock Access.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Gold (251)', 251)">Activate Gold</button>
+    </div>
+    <div class="vip-card">
+      <span class="vip-badge">365 DAYS PASS &bull; BEST VALUE</span>
+      <h3>Platinum Maharaja</h3>
+      <div class="price">Rs. 501</div>
+      <p style="font-size:0.82rem; color:var(--muted);">Full 1 Year Free Express Delivery + Ad-Free + Priority Dispatch.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Platinum (501)', 501)">Activate Platinum</button>
+    </div>
+  </div>
 </div>
-</section>
-<nav class="cats" id="cats" aria-label="Categories"></nav>
-<div class="wrap"><div class="grid" id="grid"></div></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<noscript><p style="padding:20px;text-align:center">Please enable JavaScript to use Dharohar.</p></noscript>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>
+  <p>&copy; 2026 Dharohar Classic. All Rights Reserved.</p>
+  <p style="margin-top:6px;">
+    <a onclick="openPrivacyModal()">Privacy Policy (DPDP Act 2023)</a> |
+    <a onclick="openPrivacyModal()">Terms &amp; Refund Policy</a> |
+    <a onclick="openPrivacyModal()">Data Deletion Request</a>
+  </p>
+</footer>
+<!-- END PART 3 -->
+ <div id="authModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:8px; color:var(--gold);">Secure OTP Verification</h3>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Enter your Gmail address (Max 15 OTPs/day firewall active).</p>
+    <label>Email Address</label>
+    <input type="email" id="loginEmail" placeholder="name@gmail.com" />
+    <div class="consent-row">
+      <input type="checkbox" id="otpConsent" />
+      <span>I consent to use my email for OTP login &amp; order updates as per Indian DPDP Act 2023 (<a style="color:var(--gold);" onclick="openPrivacyModal()">Privacy Policy</a>).</span>
+    </div>
+    <button id="sendOtpBtn" class="btn btn-primary" onclick="sendEmailOTP()">Send OTP</button>
+    <div id="otpVerifySection" class="hidden" style="margin-top:14px;">
+      <label>Enter 6-Digit OTP</label>
+      <input type="text" id="otpCode" maxlength="6" placeholder="123456" />
+      <button id="verifyOtpBtn" class="btn btn-primary" onclick="verifyEmailOTP()">Verify &amp; Login</button>
+    </div>
+    <button class="btn btn-outline" onclick="closeModal('authModal')">Close</button>
+  </div>
+</div>
+<div id="checkoutModal" class="modal">
+  <div class="modal-box">
+    <h3 id="chkTitle" style="color:var(--gold); margin-bottom:10px;">Order Checkout</h3>
+    <div id="vipActiveBanner" class="hidden" style="background:rgba(16,185,129,0.15); border:1px solid var(--green); color:#a7f3d0; padding:8px; border-radius:8px; font-size:0.8rem; margin-bottom:8px;">
+      Royal VIP Active: Express Delivery is 100% FREE (Rs. 0) for you.
+    </div>
+    <label>Quantity (Sets)</label>
+    <input type="number" id="chkQty" value="1" min="1" max="100" oninput="recalcTotal()" />
+    <label>Delivery Speed</label>
+    <select id="chkSpeed" onchange="recalcTotal()">
+      <option value="standard">Standard Delivery (4-7 Days) &mdash; FREE (Rs. 0)</option>
+      <option value="fast">Express Fast Delivery (1-2 Days) &mdash; Dynamic / VIP Free</option>
+    </select>
+    <label>Full Name</label>
+    <input type="text" id="chkName" placeholder="Enter your full name" />
+    <label>Mobile Number (10 Digits)</label>
+    <input type="tel" id="chkPhone" maxlength="10" placeholder="9876543210" />
+    <label>Complete Shipping Address with Pincode</label>
+    <textarea id="chkAddress" rows="2" placeholder="House no, Street, City, State, Pincode"></textarea>
+    <label>Payment Method</label>
+    <select id="chkPayMethod" onchange="togglePaymentBox()">
+      <option value="upi_gateway">Dharohar Direct UPI Gateway (Instant QR)</option>
+      <option value="cod">Cash on Delivery (Call Verification Required)</option>
+    </select>
+    <div class="summary-box">
+      <div class="summary-row"><span>Item Total:</span><span id="sumItem">Rs. 0</span></div>
+      <div class="summary-row"><span>Delivery Charge:</span><span id="sumDel">Rs. 0</span></div>
+      <hr style="border-color:var(--border); margin:6px 0;" />
+      <div class="summary-row" style="font-weight:800; color:var(--gold); font-size:1.05rem;">
+        <span>Total Payable:</span><span id="sumTotal">Rs. 0</span>
+      </div>
+    </div>
+    <div id="upiBox">
+      <div class="qr-box">
+        <p style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">Scan &amp; Pay Exact Amount via Any UPI App</p>
+        <img id="upiQrImg" src="" alt="UPI QR" style="width:165px; height:165px;" />
+        <p id="upiIdDisplay" style="font-size:0.8rem; font-weight:700; margin-top:4px;"></p>
+      </div>
+      <label>12-Digit UPI UTR / Transaction ID (Required)</label>
+      <input type="text" id="chkUtr" maxlength="20" placeholder="Example: 432198765432" />
+    </div>
+    <div class="consent-row">
+      <input type="checkbox" id="chkConsent" />
+      <span>I agree to share my name, phone, and address solely for order delivery under DPDP Act 2023.</span>
+    </div>
+    <button id="placeOrderBtn" class="btn btn-primary" onclick="submitSecureOrder()">Confirm &amp; Place Order</button>
+    <button class="btn btn-outline" onclick="closeModal('checkoutModal')">Cancel</button>
+  </div>
+</div>
+<div id="vipModal" class="modal">
+  <div class="modal-box">
+    <h3 id="vipPlanTitle" style="color:var(--gold); margin-bottom:8px;">Activate VIP Pass</h3>
+    <div class="qr-box">
+      <p style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">Scan &amp; Pay Membership Amount</p>
+      <img id="vipQrImg" src="" alt="VIP QR" style="width:165px; height:165px;" />
+      <p id="vipAmountText" style="font-weight:800; margin-top:4px;"></p>
+    </div>
+    <label>Enter 12-Digit UPI UTR Number</label>
+    <input type="text" id="vipUtrInput" maxlength="20" placeholder="432198765432" />
+    <button class="btn btn-primary" onclick="submitVipRequest()">Submit VIP Activation</button>
+    <button class="btn btn-outline" onclick="closeModal('vipModal')">Cancel</button>
+  </div>
+</div>
+<div id="ordersModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:10px; color:var(--gold);">My Personal Orders</h3>
+    <div id="myOrdersList">Loading...</div>
+    <button class="btn btn-outline" onclick="closeModal('ordersModal')">Close</button>
+  </div>
+</div>
+<div id="privacyModal" class="modal">
+  <div class="modal-box">
+    <h3 style="color:var(--gold); margin-bottom:8px;">Privacy Policy &amp; DPDP Act 2023</h3>
+    <div class="summary-box" style="font-size:0.82rem; line-height:1.5; color:var(--muted);">
+      <p><strong>1. Data Collection:</strong> We only collect your Email, Name, Mobile Number, and Shipping Address strictly for order delivery.</p><br/>
+      <p><strong>2. Strict Privacy &amp; RLS:</strong> Your data is protected by Row-Level Security (RLS). No unauthorized user can view your records.</p><br/>
+      <p><strong>3. Grievance Officer &amp; Data Deletion:</strong> To request data deletion or raise a concern, contact: <strong>souravupal@gmail.com</strong> (Response within 48 hours).</p>
+    </div>
+    <button class="btn btn-primary" onclick="closeModal('privacyModal')">I Understand</button>
+  </div>
+</div>
+<div id="adminModal" class="modal">
+  <div class="modal-box" style="max-width:600px;">
+    <h3 style="color:var(--gold); margin-bottom:8px;">Super Admin Vault (4-Layer Protected)</h3>
+    <div id="adminLockBanner" class="alert-banner hidden"></div>
+    <div id="adminLoginGate" class="summary-box">
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+        Whitelisted Admin Only (5 wrong attempts = 3-hour lock + 3-Gmail Alert).
+      </p>
+      <label>Admin Gmail</label>
+      <input type="email" id="admEmail" placeholder="souravupal@gmail.com" />
+      <label>Admin Password</label>
+      <input type="password" id="admPass" placeholder="Enter password" />
+      <button id="admLoginBtn" class="btn btn-primary" onclick="adminPasswordLogin()">Verify Admin Password</button>
+      <button class="btn btn-outline" style="font-size:0.82rem;" onclick="openRecoveryMode()">
+        Hacked / Forgot Password? (2-of-3 Gmail Recovery)
+      </button>
+    </div>
+    <div id="adminRecoveryGate" class="summary-box hidden">
+      <h4 style="color:var(--gold); margin-bottom:6px;">2-out-of-3 Dual-Gmail Recovery</h4>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+        Select any 2 safe Gmail accounts. Separate OTPs will be sent to each.
+      </p>
+      <label>First Safe Gmail</label>
+      <select id="recEmail1">
+        <option value="souravupal@gmail.com">souravupal@gmail.com</option>
+        <option value="paulpradip42@gmail.com">paulpradip42@gmail.com</option>
+      </select>
+      <label>Second Safe Gmail</label>
+      <select id="recEmail2">
+        <option value="paulpradip42@gmail.com">paulpradip42@gmail.com</option>
+        <option value="souravupal@gmail.com">souravupal@gmail.com</option>
+      </select>
+      <button class="btn btn-primary" onclick="triggerDualRecoveryOTP()">Send 2 Separate OTPs</button>
+      <div id="dualOtpInputs" class="hidden" style="margin-top:12px;">
+        <label>OTP from First Gmail</label>
+        <input type="text" id="recOtp1" maxlength="6" placeholder="123456" />
+        <label>OTP from Second Gmail</label>
+        <input type="text" id="recOtp2" maxlength="6" placeholder="654321" />
+        <button class="btn btn-danger" onclick="verifyDualRecovery()">Verify Both OTPs &amp; Unlock Vault</button>
+      </div>
+      <button class="btn btn-outline" onclick="backToAdminLogin()">Back to Login</button>
+    </div>
+    <div id="mfaGateBox" class="summary-box hidden">
+      <p style="font-size:0.85rem; margin-bottom:8px;">Final Lock: Enter 6-digit Google Authenticator code.</p>
+      <div id="mfaEnrollArea" class="hidden" style="text-align:center; background:#fff; padding:10px; border-radius:10px; margin-bottom:10px;">
+        <p style="color:#000; font-size:0.8rem; font-weight:700;">Scan QR in Google Authenticator App</p>
+        <img id="mfaQrImg" src="" style="width:160px; height:160px;" />
+      </div>
+      <input type="text" id="mfaTotpInput" maxlength="6" placeholder="6-digit Authenticator Code" />
+      <button class="btn btn-primary" onclick="verifyAdmin2FA()">Unlock Dashboard</button>
+    </div>
+    <div id="adminControls" class="hidden">
+      <h4 style="margin:10px 0 6px; color:var(--gold);">1. Add New Product</h4>
+      <input type="text" id="newProdName" placeholder="Product Name" />
+      <input type="number" id="newProdPrice" placeholder="Price (INR)" />
+      <input type="number" id="newProdStock" placeholder="Stock Quantity (e.g. 1000)" />
+      <input type="text" id="newProdImg" placeholder="Image URL (https://...)" />
+      <button class="btn btn-primary" onclick="adminAddProduct()">Publish Product</button>
+      <h4 style="margin:18px 0 6px; color:var(--gold);">2. Manage Partner Ad Banner</h4>
+      <input type="text" id="admAdTitle" placeholder="Ad Banner Headline" />
+      <input type="text" id="admAdLink" placeholder="Ad Target Link (https://...)" />
+            <input type="text" id="admAdLink" placeholder="Ad Target Link (https://...)" />
+      <button class="btn btn-outline" onclick="adminUpdateAd()">Update Live Ad Banner</button>
+      <h4 style="margin:18px 0 8px; color:var(--gold);">3. Approve VIP Passes (151 / 251 / 501)</h4>
+      <div id="adminVipList">Loading VIP requests...</div>
+      <h4 style="margin:18px 0 8px; color:var(--gold);">4. Verify Customer Orders &amp; Payments</h4>
+      <div id="adminOrdersList">Loading orders...</div>
+    </div>
+    <button class="btn btn-outline" onclick="closeModal('adminModal')">Close Vault</button>
+  </div>
+</div>
 <script>
-(function () {
-'use strict';
-
-var CFG = {
-  URL: 'https://sotctetufunffzdmnpco.supabase.co',
-  KEY: 'sb_publishable_zI4koSviMmda7l1tCnWILQ_GEDZo0N5',
-  TABLE: 'dharohar_store',
-  ROW: 'main',
-  COL: 'data'
-};
-var POLL_MS = 6000;
-var STEP_T = ['', 'Order Placed', 'Payment Received & Accepted', 'Order Confirmed & Preparing', 'Packed & Ready', 'Dispatched / Out for Delivery', 'Delivered'];
-var DEFAULT_SETTINGS = {
-  upiId: '8100303029@fam', payee: 'Sourav', qrImg: '',
-  bankHolder: '', bankName: '', bankAcc: '', bankIfsc: '',
-  gatewayKey: '', web3Key: '',
-  heroEye: 'Handcrafted with care',
-  heroTitle: 'Light a little heritage into your home',
-  heroSub: 'Authentic handcrafted pieces delivered safely to your doorstep.'
-};
-var SEED = [
-  { id: 's1', name: 'Handcrafted Clay Diyas (Set of 12)', price: 199, cat: 'Clay & Terracotta', desc: 'Classic hand-shaped clay diyas, sun-dried and kiln-fired.', img: '', inStock: true },
-  { id: 's2', name: 'Terracotta Hanging Lamp', price: 449, cat: 'Clay & Terracotta', desc: 'A hanging terracotta lamp with hand-carved detail.', img: '', inStock: true },
-  { id: 's3', name: 'Woven Bamboo Basket', price: 299, cat: 'Bamboo & Decor', desc: 'Handwoven bamboo basket for storage, gifting or hampers.', img: '', inStock: true },
-  { id: 's4', name: 'Kulhad Tea Cups (Set of 6)', price: 249, cat: 'Serveware', desc: 'Traditional clay kulhads for earthy chai.', img: '', inStock: true }
-];
-function $(s, r) { return (r || document).querySelector(s); }
-function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function inr(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
-function now() { return Date.now(); }
-function clone(o) { return JSON.parse(JSON.stringify(o)); }
-function fmtDate(ts) { try { return new Date(ts).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
-function addDaysStr(days) { var d = new Date(Date.now() + days * 86400000); return d.toISOString().split('T')[0]; }
-function fmtDay(ymd) { if (!ymd) return ''; try { var p = ymd.split('-'); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return ymd; } }
-function rand(n) { var a = new Uint8Array(n); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.floor(Math.random() * 256); }); return a; }
-function genId() { var cs = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', b = rand(8), s = 'DH'; for (var i = 0; i < 8; i++) s += cs[b[i] % cs.length]; return s; }
-function uid(p) { return p + '' + now().toString(36) + Math.random().toString(36).slice(2, 6); }
-var LS = {
-  get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
-};
-var toastT;
-function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2800); }
-function setBanner(msg) { var b = $('#banner'); b.textContent = msg || ''; b.classList.toggle('on', !!msg); }
-function copyText(t) {
-  return new Promise(function (res) {
-    function fallback() { try { var ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.focus(); ta.select(); var ok = document.execCommand('copy'); ta.remove(); res(ok); } catch (e) { res(false); } }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { res(true); }, fallback); else fallback();
-  });
-}
-async function hashPin(pin) {
-  if (!(window.crypto && crypto.subtle)) throw new Error('Secure (https) connection required');
-  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dharohar::v1::' + pin));
-  return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-}
-function placeholder(cat) {
-  var g;
-  if (/bamboo/i.test(cat || '')) g = '<g fill="#2B2826" opacity=".85"><rect x="96" y="70" width="14" height="190" rx="6"/><rect x="153" y="55" width="14" height="205" rx="6"/><rect x="210" y="80" width="14" height="180" rx="6"/></g><g fill="#C85A32"><rect x="90" y="120" width="26" height="6" rx="3"/><rect x="147" y="150" width="26" height="6" rx="3"/><rect x="204" y="130" width="26" height="6" rx="3"/></g>';
-  else if (/serve/i.test(cat || '')) g = '<path d="M60 150h200a100 100 0 0 1-200 0z" fill="#C85A32"/><ellipse cx="160" cy="150" rx="100" ry="14" fill="#A5441F"/><ellipse cx="160" cy="150" rx="86" ry="9" fill="#F5EFE8"/>';
-  else g = '<path d="M70 185h180a90 70 0 0 1-180 0z" fill="#C85A32"/><ellipse cx="160" cy="185" rx="90" ry="14" fill="#A5441F"/><path d="M160 90c22 26 22 46 0 62-22-16-22-36 0-62z" fill="#FCFAF7"/><path d="M160 112c9 12 9 22 0 30-9-8-9-18 0-30z" fill="#C85A32"/>';
-  var svg = '<svg xmlns="http://w3.org" viewBox="0 0 320 320"><rect width="320" height="320" fill="#EADFD2"/>' + g + '</svg>';
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-function imgSrc(p) { return (p && typeof p.img === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.img)) ? p.img : placeholder(p && p.cat); }
-function compressImage(file) {
-  return new Promise(function (res, rej) {
-    if (!file || !/^image\//.test(file.type)) return rej(new Error('Please choose an image file'));
-    var url = URL.createObjectURL(file), img = new Image();
-    img.onload = function () {
-      try {
-        var nw = img.naturalWidth || 320, nh = img.naturalHeight || 320;
-        var W = Math.min(320, nw), H = Math.max(1, Math.round(nh * (W / nw)));
-        var c = document.createElement('canvas'); c.width = W; c.height = H;
-        var x = c.getContext('2d'); x.fillStyle = '#FCFAF7'; x.fillRect(0, 0, W, H); x.drawImage(img, 0, 0, W, H);
-        var out = c.toDataURL('image/jpeg', 0.55); URL.revokeObjectURL(url); res(out);
-      } catch (e) { URL.revokeObjectURL(url); rej(e); }
-    };
-    img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Could not read this image')); };
-    img.src = url;
-  });
-}
-var S = {
-  store: null, storeSig: '', loadErr: '', fails: 0, syncing: false,
-  auth: null, cat: 'All', q: '', cart: {}, myIds: [], my: {}, expanded: {},
-  orders: [], ordSig: '', filter: 'all', oq: '', dashTab: 'orders',
-  pm: null, pmM: null, bagM: null, ordM: null, coM: null, dashM: null, busyIds: {}, editImg: '', editQrImg: ''
-};
-(function loadLocal() {
-  var c = LS.get('dh_cart', {}), out = {};
-  if (c && typeof c === 'object' && !Array.isArray(c)) Object.keys(c).forEach(function (k) { var q = parseInt(c[k], 10); if (q > 0) out[k] = Math.min(20, q); });
-  S.cart = out;
-  var ids = LS.get('dh_my', []);
-  S.myIds = Array.isArray(ids) ? ids.filter(function (x) { return /^DH[A-Z0-9]{8}$/.test(x); }).slice(0, 50) : [];
-})();
-
-var sb = null;
-if (window.supabase && window.supabase.createClient) {
-  try { sb = window.supabase.createClient(CFG.URL, CFG.KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }); } catch (e) { sb = null; }
-}
-function oid(id) { return 'order_' + id; }
-function isDup(e) { return e && (e.code === '23505' || /duplicate/i.test(e.message || '')); }
-
-async function dbGetPublicStore() { var r = await sb.rpc('get_public_store'); if (r.error) throw r.error; return r.data; }
-async function dbTrackOrders(q) { var r = await sb.rpc('track_customer_orders', { search_query: q }); if (r.error) throw r.error; return Array.isArray(r.data) ? r.data : []; }
-async function dbVerifyPin(hash) { var r = await sb.rpc('verify_team_pin', { pin_hash: hash }); if (r.error) throw r.error; return r.data; }
-async function dbAdminAction(actionType, targetId, payload) {
-  if (!S.auth || !S.auth.hash) throw new Error('Not logged in');
-  var r = await sb.rpc('secure_admin_action', { pin_hash: S.auth.hash, action_type: actionType, target_id: targetId || '', payload: payload || {} });
-  if (r.error) throw r.error; return r.data;
-}
-async function ensureStoreSeeded() {
-  var pub = await dbGetPublicStore();
-  if (pub && Array.isArray(pub.products)) return pub;
-  var seed = { v: 1, products: clone(SEED), settings: clone(DEFAULT_SETTINGS), adminHash: await hashPin('1234'), staff: [] };
-  await sb.from(CFG.TABLE).insert({ id: CFG.ROW, data: seed });
-  return await dbGetPublicStore();
-}
-function isAdmin() { return S.auth && S.auth.role === 'admin'; }
-function addLog(o, text) { o.log = (o.log || []).concat([{ t: now(), s: text, by: S.auth ? S.auth.name : 'Customer' }]).slice(-25); }
-
-function prods() { return S.store && Array.isArray(S.store.products) ? S.store.products : []; }
-function getSettings() { return Object.assign({}, DEFAULT_SETTINGS, (S.store && S.store.settings) || {}); }
-function getP(id) { return prods().filter(function (p) { return p.id === id; })[0] || null; }
-function priceOf(p) { var n = Number(p && p.price); return isFinite(n) && n >= 0 ? n : 0; }
-function saveCart() { LS.set('dh_cart', S.cart); }
-function cartCount() { return Object.keys(S.cart).reduce(function (a, k) { return a + S.cart[k]; }, 0); }
-function cartLines() { var L = []; Object.keys(S.cart).forEach(function (id) { var p = getP(id); if (p) L.push({ p: p, qty: S.cart[id] }); }); return L; }
-function cartSubTotal() { return cartLines().reduce(function (a, l) { return a + priceOf(l.p) * l.qty; }, 0); }
-function pruneCart() { if (!S.store) return; var ch = false; Object.keys(S.cart).forEach(function (id) { if (!getP(id)) { delete S.cart[id]; ch = true; } }); if (ch) saveCart(); }
-function addCart(id, q) { var p = getP(id); if (!p || p.inStock === false) throw new Error('Unavailable'); S.cart[id] = Math.min(20, (S.cart[id] || 0) + q); saveCart(); updateBadge(); renderBag(); }
-function updateBadge() { var n = cartCount(), b = $('#badge'); b.textContent = n; b.classList.toggle('on', n > 0); }
-function stepOf(o) { return Math.min(6, Math.max(1, parseInt(o && o.step, 10) || 1)); }
-function normPhone(s) { var d = String(s || '').replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; }
-function stepTitle(o) { if (o.status === 'cancelled') return 'Order Cancelled'; if (o.payStatus === 'hold') return 'Payment On Hold'; return STEP_T[stepOf(o)]; }
-function payChip(o) {
-  if (o.status === 'cancelled') return ['Cancelled', 'warn'];
-  if (o.method === 'cod') return o.payStatus === 'cod_paid' ? ['Paid on delivery', 'ok'] : ['Cash on Delivery', ''];
-  if (o.payStatus === 'verified') return ['Payment verified ✓', 'ok'];
-  if (o.payStatus === 'hold') return ['Payment on hold', 'warn'];
-  return ['Verification pending', 'line'];
-}
-function stepInfo(o, i) {
-  var upi = o.method !== 'cod', st = stepOf(o), t = STEP_T[i], s = '';
-  if (i === 1) s = (upi && o.payStatus === 'pending') ? 'Payment verification pending' : 'We have received your order';
-  else if (i === 2) { if (o.payStatus === 'hold') { t = 'Payment On Hold'; s = o.note || 'Issue with payment.'; } else { if (!upi) t = 'Order Accepted'; s = i <= st ? 'Verified & accepted' : 'Waiting for confirmation'; } }
-  else if (i === 3) s = 'Handcrafted items being prepared';
-  else if (i === 4) s = 'Bubble-wrapped & packed safely';
-  else if (i === 5) s = 'Dispatched / Out for delivery';
-  else s = 'Delivered safely. Thank you!';
-  return { t: t, s: s };
-}
-function progressHTML(o) {
-  if (o.status === 'cancelled') return '<div class="chip warn" style="margin:6px 0">Cancelled' + (o.cancelReason ? ': ' + esc(o.cancelReason) : '') + '</div>';
-  var st = stepOf(o), hold = o.payStatus === 'hold', dots = '';
-  for (var i = 1; i <= 6; i++) { var cls = i < st ? 'done' : (i === st ? 'cur' : ''), issue = hold && i === 2; dots += '<span class="dot ' + cls + (issue ? ' issue' : '') + '">' + (issue ? '!' : (i < st ? '✓' : i)) + '</span>'; }
-  return '<div class="prog"><div class="bar"><i style="width:' + ((st - 1) / 5 * 100) + '%"></i></div><div class="dots">' + dots + '</div></div>';
-}
-function timelineHTML(o) {
-  var st = stepOf(o), hold = o.payStatus === 'hold', h = '<ol class="tl">';
-  for (var i = 1; i <= 6; i++) { var inf = stepInfo(o, i), done = i < st, cur = i === st, issue = hold && i === 2; h += '<li class="' + (done ? 'done' : cur ? 'cur' : 'todo') + '"><span class="dot ' + (done ? 'done' : cur ? 'cur' : '') + '">' + (done ? '✓' : i) + '</span><div><b>' + esc(inf.t) + '</b><small>' + esc(inf.s) + '</small></div></li>'; }
-  return h + '</ol>';
-}
-async function sendOrderEmail(order) {
-  var s = getSettings(); if (!s.web3Key) return;
-  try {
-    var itemTxt = (order.items || []).map(function (i) { return i.name + ' x' + i.qty; }).join(', ');
-    await fetch('https://web3forms.com', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ access_key: s.web3Key, subject: 'New Dharohar Order: ' + order.id + ' (' + inr(order.total) + ')', from_name: 'Dharohar Store', Order_ID: order.id, Customer: order.name, Phone: order.phone, Address: order.address, Items: itemTxt, Delivery: order.deliveryLabel + ' (' + fmtDay(order.expectedDate) + ')', Total: inr(order.total), Payment: order.method.toUpperCase(), UTR: order.utr || 'N/A' })
-    });
-  } catch (e) { }
-}
-async function placeOrder(f) {
-  var pub = await dbGetPublicStore();
-  if (!pub) throw new Error('Store unavailable');
-  var items = [], subTotal = 0;
-  Object.keys(S.cart).forEach(function (pid) {
-    var p = (pub.products || []).filter(function (x) { return x.id === pid; })[0];
-    if (!p) return;
-    if (p.inStock === false) throw new Error(p.name + ' is out of stock.');
-    var qty = Math.min(20, Math.max(1, parseInt(S.cart[pid], 10) || 1)), price = Number(p.price) || 0;
-    items.push({ pid: p.id, name: p.name, price: price, qty: qty }); subTotal += price * qty;
-  });
-  if (!items.length) throw new Error('Your bag is empty');
-  var delFee = f.delType === 'priority' ? 49 : 0, total = subTotal + delFee;
-  if (Math.abs(total - f.expected) > 0.01) { applyStore(pub); throw new Error('Prices updated. Please review total.'); }
-  var delLabel = f.delType === 'priority' ? 'Priority Express (3–4 Days)' : (f.delType === 'scheduled' ? 'Scheduled Delivery (7–10 Days)' : 'Standard Safe Delivery (5–7 Days)');
-  var expDate = f.delType === 'priority' ? addDaysStr(3) : (f.delType === 'scheduled' ? f.schedDate : addDaysStr(6));
-  for (var i = 0; i < 4; i++) {
-    var id = genId(), t = now(), isAutoPaid = f.method === 'gateway' && !!f.utr;
-    var order = { id: id, items: items, subTotal: subTotal, delFee: delFee, total: total, delType: f.delType, deliveryLabel: delLabel, expectedDate: expDate, delNote: '', method: f.method, utr: f.utr || '', name: f.name, phone: f.phone, address: f.address, status: 'active', payStatus: f.method === 'cod' ? 'cod' : (isAutoPaid ? 'verified' : 'pending'), step: isAutoPaid ? 2 : 1, note: '', createdAt: t, updatedAt: t, u: 0, log: [{ t: t, s: isAutoPaid ? 'Order placed & Paid online' : 'Order placed', by: 'Customer' }] };
-    var r = await sb.from(CFG.TABLE).insert({ id: oid(id), data: order });
-    if (!r.error) { sendOrderEmail(order); return order; }
-    if (!isDup(r.error)) throw r.error;
-  }
-  throw new Error('Could not create order. Try again.');
-}
-
-var lockN = 0, stack = [];
-function lock() { lockN++; document.body.classList.add('lock'); }
-function unlock() { lockN = Math.max(0, lockN - 1); if (!lockN) document.body.classList.remove('lock'); }
-function openModal(html, cls, opts) {
-  opts = opts || {};
-  var back = document.createElement('div'); back.className = 'mback ' + (cls || '');
-  var sheet = document.createElement('div'); sheet.className = 'msheet'; sheet.setAttribute('role', 'dialog'); sheet.innerHTML = html;
-  back.appendChild(sheet); document.body.appendChild(back);
-  var m = { el: back, sheet: sheet, sticky: !!opts.sticky, closed: false, onClose: opts.onClose || null, close: function () { if (m.closed) return; m.closed = true; var i = stack.indexOf(m); if (i > -1) stack.splice(i, 1); back.classList.remove('in'); unlock(); setTimeout(function () { back.remove(); }, 230); if (m.onClose) m.onClose(); } };
-  back._m = m; back.addEventListener('click', function (e) { if (e.target === back && !m.sticky) m.close(); });
-  stack.push(m); lock(); requestAnimationFrame(function () { requestAnimationFrame(function () { back.classList.add('in'); }); });
-  return m;
-}
-function dialog(o) {
-  return new Promise(function (res) {
-    var html = '<div class="mh"><h3 class="serif">' + esc(o.title) + '</h3></div><div class="mb"><p class="muted">' + esc(o.msg || '') + '</p>' + (o.input ? '<input class="inp" id="dlgIn" type="' + (o.inputType || 'text') + '" min="' + (o.min || '') + '" max="' + (o.max || '') + '" value="' + esc(o.val || '') + '" maxlength="140" placeholder="' + esc(o.placeholder || '') + '" style="margin-top:12px">' : '') + '<div class="row end" style="margin-top:16px"><button class="btn ghost" data-dlg="0">Close</button><button class="btn ' + (o.danger ? 'dark' : '') + '" data-dlg="1">' + esc(o.ok || 'Confirm') + '</button></div></div>';
-    var m = openModal(html, '', { sticky: true }), done = false;
-    function fin(v) { if (done) return; done = true; m.close(); res(v); }
-    m.sheet.addEventListener('click', function (e) { var b = e.target.closest('[data-dlg]'); if (!b) return; if (b.dataset.dlg === '1') fin(o.input ? $('#dlgIn', m.sheet).value.trim() : true); else fin(null); });
-    var inp = $('#dlgIn', m.sheet); if (inp) setTimeout(function () { inp.focus(); }, 80);
-  });
-}
-
-var A = {}, F = {}, C = {}, I = {};
-function safe(fn, a, b) { try { var r = fn(a, b); if (r && r.catch) r.catch(function (e) { toast((e && e.message) || 'Error'); }); } catch (e) { toast((e && e.message) || 'Error'); } }
-document.addEventListener('click', function (e) { var el = e.target.closest('[data-act]'); if (!el || el.disabled) return; var fn = A[el.dataset.act]; if (fn) safe(fn, el, e); });
-document.addEventListener('submit', function (e) { var f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); var fn = F[f.dataset.form]; if (fn) safe(fn, f, e); });
-document.addEventListener('change', function (e) { var el = e.target.closest('[data-change]'); if (!el) return; var fn = C[el.dataset.change]; if (fn) safe(fn, el, e); });
-document.addEventListener('input', function (e) { var el = e.target.closest('[data-input]'); if (!el) return; var fn = I[el.dataset.input]; if (fn) safe(fn, el, e); });
-A.close = function (el) { var b = el.closest('.mback'); if (b && b._m) b._m.close(); };
-A.copy = function (el) { copyText(el.dataset.copy || '').then(function (ok) { toast(ok ? 'Copied!' : 'Copy manually'); }); };
-I.digits = function (el) { var v = el.value.replace(/\D/g, ''); if (v !== el.value) el.value = v; };
-function updateHeroAndCats() {
-  var s = getSettings(), list = prods();
-  $('#heroEye').textContent = s.heroEye || DEFAULT_SETTINGS.heroEye;
-  $('#heroTitle').textContent = s.heroTitle || DEFAULT_SETTINGS.heroTitle;
-  $('#heroSub').textContent = s.heroSub || DEFAULT_SETTINGS.heroSub;
-  if (list.length) {
-    var names = list.slice(0, 3).map(function (p) { return p.name.split('(')[0].trim(); }).join(', ');
-    $('#search').placeholder = 'Search ' + names + '…';
-  }
-  var cats = ['All'];
-  list.forEach(function (p) { if (p.cat && cats.indexOf(p.cat) < 0) cats.push(p.cat); });
-  if (cats.indexOf(S.cat) < 0) S.cat = 'All';
-  $('#cats').innerHTML = cats.map(function (c) { return '<button class="cat ' + (S.cat === c ? 'on' : '') + '" data-act="cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
-}
-function cardHTML(p) {
-  var oos = p.inStock === false;
-  return '<article class="card ' + (oos ? 'oos' : '') + '" data-act="open-product" data-id="' + esc(p.id) + '" tabindex="0"><div class="cimg"><img loading="lazy" src="' + imgSrc(p) + '" alt="' + esc(p.name) + '"></div><div class="cb"><span class="ccat">' + esc(p.cat) + '</span><h3>' + esc(p.name) + '</h3><div class="crow"><b>' + inr(priceOf(p)) + '</b>' + (oos ? '<span class="chip line">Sold out</span>' : '<button class="add" data-act="quick-add" data-id="' + esc(p.id) + '">+</button>') + '</div></div></article>';
-}
-function renderGrid() {
-  var g = $('#grid');
-  if (!S.store) { g.innerHTML = S.loadErr ? '<div class="empty"><p>' + esc(S.loadErr) + '</p><button class="btn" data-act="retry">Try again</button></div>' : '<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>'; return; }
-  updateHeroAndCats();
-  var q = S.q.trim().toLowerCase();
-  var list = prods().filter(function (p) { return (S.cat === 'All' || p.cat === S.cat) && (!q || (p.name + ' ' + p.desc + ' ' + p.cat).toLowerCase().indexOf(q) > -1); });
-  g.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">No products found</div>';
-}
-A.cat = function (el) { S.cat = el.dataset.cat; renderGrid(); };
-A.retry = function () { S.loadErr = ''; renderGrid(); sync(); };
-A['quick-add'] = function (el, e) { e.stopPropagation(); addCart(el.dataset.id, 1); toast('Added to bag'); };
-
-function pmHTML() {
-  var p = getP(S.pm.id); if (!p) return '';
-  var oos = p.inStock === false;
-  return '<div class="mh"><h3 class="serif">' + esc(p.name) + '</h3><button class="x" data-act="close">✕</button></div><div class="mb" style="padding:0"><img class="pm-img" src="' + imgSrc(p) + '" alt=""><div style="padding:16px 18px"><span class="ccat">' + esc(p.cat) + '</span><div class="pm-price">' + inr(priceOf(p)) + '</div><p class="muted" style="white-space:pre-line">' + esc(p.desc) + '</p><p class="muted" style="margin-top:8px;font-size:.8rem">🛡️ Standard Safe Packaging · Delivered in 5–7 Working Days</p>' + (oos ? '<p class="err" style="margin-top:14px">Currently unavailable</p>' : '<div class="row between" style="margin-top:16px"><span style="font-weight:600">Quantity</span><div class="qty"><button data-act="pm-dec">−</button><span id="pmQty">' + S.pm.qty + '</span><button data-act="pm-inc">+</button></div></div><div class="pm-act"><button class="btn ghost" data-act="pm-add">Add to Bag</button><button class="btn" data-act="pm-buy">Buy Now</button></div>') + '</div></div>';
-}
-A['open-product'] = function (el) { if (!getP(el.dataset.id)) return; S.pm = { id: el.dataset.id, qty: 1 }; if (S.pmM && !S.pmM.closed) S.pmM.close(); S.pmM = openModal(pmHTML(), '', { onClose: function () { S.pm = null; } }); };
-A['pm-dec'] = function () { S.pm.qty = Math.max(1, S.pm.qty - 1); $('#pmQty').textContent = S.pm.qty; };
-A['pm-inc'] = function () { S.pm.qty = Math.min(20, S.pm.qty + 1); $('#pmQty').textContent = S.pm.qty; };
-A['pm-add'] = function () { addCart(S.pm.id, S.pm.qty); toast('Added to bag'); S.pmM.close(); };
-A['pm-buy'] = function () { addCart(S.pm.id, S.pm.qty); S.pmM.close(); A.checkout(); };
-
-function bagHTML() {
-  var L = cartLines(), total = cartSubTotal();
-  var body = L.length ? L.map(function (l) { var p = l.p, id = esc(p.id); return '<div class="bl"><img src="' + imgSrc(p) + '" alt=""><div class="bl-i"><b>' + esc(p.name) + '</b><span class="muted">' + inr(priceOf(p)) + '</span><div class="qty sm"><button data-act="cart-dec" data-id="' + id + '">−</button><span>' + l.qty + '</span><button data-act="cart-inc" data-id="' + id + '">+</button></div></div><div class="bl-r"><b>' + inr(priceOf(p) * l.qty) + '</b><button class="lnk" data-act="cart-del" data-id="' + id + '">Remove</button></div></div>'; }).join('') : '<div class="empty" style="padding:60px 10px">Your bag is empty</div>';
-  return '<div class="mh"><h3 class="serif">Shopping Bag</h3><button class="x" data-act="close">✕</button></div><div class="mb">' + body + '</div>' + (L.length ? '<div class="mf"><div class="row between"><span>Subtotal</span><b>' + inr(total) + '</b></div><button class="btn block" data-act="checkout">Proceed to Checkout</button></div>' : '');
-}
-function renderBag() { if (S.bagM && !S.bagM.closed) S.bagM.sheet.innerHTML = bagHTML(); }
-A['open-bag'] = function () { if (S.bagM && !S.bagM.closed) return; S.bagM = openModal(bagHTML(), 'drawer'); };
-A['cart-inc'] = function (el) { var id = el.dataset.id; S.cart[id] = Math.min(20, (S.cart[id] || 0) + 1); saveCart(); updateBadge(); renderBag(); };
-A['cart-dec'] = function (el) { var id = el.dataset.id; S.cart[id] = (S.cart[id] || 1) - 1; if (S.cart[id] < 1) delete S.cart[id]; saveCart(); updateBadge(); renderBag(); };
-A['cart-del'] = function (el) { delete S.cart[el.dataset.id]; saveCart(); updateBadge(); renderBag(); };
-function upiLink(total) { var s = getSettings(); return 'upi://pay?pa=' + s.upiId + '&pn=' + encodeURIComponent(s.payee || 'Dharohar') + '&am=' + total.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('Dharohar order'); }
-function qrURL(total) { var s = getSettings(); if (s.qrImg && /^data:image\//.test(s.qrImg)) return s.qrImg; return 'https://qrserver.com' + encodeURIComponent(upiLink(total)); }
-function coSummary(delFee) {
-  var L = cartLines(), sub = cartSubTotal(), tot = sub + (delFee || 0);
-  return L.map(function (l) { return '<div class="sum-l"><span>' + esc(l.p.name) + ' × ' + l.qty + '</span><span>' + inr(priceOf(l.p) * l.qty) + '</span></div>'; }).join('') +
-    (delFee ? '<div class="sum-l"><span>Priority Express Dispatch</span><span>' + inr(delFee) + '</span></div>' : '<div class="sum-l"><span>Safe Packaging & Delivery</span><span>Free</span></div>') +
-    '<div class="sum-t"><span>Total</span><span>' + inr(tot) + '</span></div>';
-}
-function checkoutHTML() {
-  var c = LS.get('dh_cust', {}) || {}, s = getSettings(), t = cartSubTotal();
-  var hasBank = !!(s.bankAcc && s.bankIfsc), hasGw = !!s.gatewayKey;
-  var minSched = addDaysStr(7), maxSched = addDaysStr(10);
-  return '<div class="mh"><h3 class="serif">Checkout</h3><button class="x" data-act="close">✕</button></div>' +
-    '<form class="mb" data-form="checkout" data-change="coform" novalidate>' +
-    '<div id="coSum">' + coSummary(0) + '</div>' +
-    '<h4 class="sec">Delivery Speed</h4>' +
-    '<div class="pay-opts">' +
-    '<label class="po"><input type="radio" name="delType" value="standard" checked><span>Standard Safe Delivery (5–7 Working Days) — Free<small>Extra-careful protective packaging for clay items</small></span></label>' +
-    '<label class="po"><input type="radio" name="delType" value="priority"><span>Priority Express Dispatch (3–4 Working Days) — +₹49<small>Faster dispatch & courier handling</small></span></label>' +
-    '<label class="po"><input type="radio" name="delType" value="scheduled"><span>Schedule Later (7–10 Days) — Free<small>Choose your preferred festival/event date</small></span></label>' +
-    '</div>' +
-    '<div id="schedBox" style="display:none;margin-bottom:12px"><label class="fld"><span>Select Delivery Date (7 to 10 days from today)</span><input class="inp" type="date" name="schedDate" min="' + minSched + '" max="' + maxSched + '" value="' + minSched + '"></label></div>' +
-    '<h4 class="sec">Customer Details</h4>' +
-    '<label class="fld"><span>Full name</span><input class="inp" name="name" maxlength="60" value="' + esc(c.name || '') + '"></label>' +
-    '<label class="fld"><span>10-digit Mobile number</span><input class="inp" name="phone" inputmode="numeric" maxlength="14" value="' + esc(c.phone || '') + '"></label>' +
-    '<label class="fld"><span>Full delivery address (House, Area, City, PIN)</span><textarea class="inp" name="address" rows="3" maxlength="300">' + esc(c.address || '') + '</textarea></label>' +
-    '<h4 class="sec">Payment Method</h4>' +
-    '<div class="pay-opts">' +
-    (hasGw ? '<label class="po"><input type="radio" name="method" value="gateway" checked><span>Pay Online (Instant Auto-Confirm)<small>UPI, Cards, NetBanking · Instant verification</small></span></label>' : '') +
-    '<label class="po"><input type="radio" name="method" value="upi" ' + (!hasGw ? 'checked' : '') + '><span>UPI / QR Code<small>Scan QR & enter 12-digit UTR</small></span></label>' +
-    (hasBank ? '<label class="po"><input type="radio" name="method" value="bank"><span>Direct Bank Transfer (IMPS/NEFT)<small>Transfer to bank account & enter UTR</small></span></label>' : '') +
-    '<label class="po"><input type="radio" name="method" value="cod"><span>Cash on Delivery (COD)<small>Pay cash when your order arrives</small></span></label>' +
-    '</div>' +
-    '<div class="upi ' + (hasGw ? 'off' : '') + '" id="upiBox"><div class="muted">Scan & pay <b id="upiAmt">' + inr(t) + '</b> to ' + esc(s.payee || '') + '</div>' +
-    '<img class="qr" id="qrImg" width="200" height="200" alt="UPI QR code" src="' + qrURL(t) + '">' +
-    '<div class="upi-id">' + esc(s.upiId) + '</div>' +
-    '<div class="row"><button type="button" class="btn ghost sm" data-act="copy" data-copy="' + esc(s.upiId) + '">Copy UPI ID</button><a class="btn sm" id="upiApp" href="' + esc(upiLink(t)) + '">Open UPI App</a></div>' +
-    '<p class="note">After paying, enter your 12-digit UTR / Ref number below.</p></div>' +
-    (hasBank ? '<div class="upi off" id="bankBox"><div class="muted">Transfer <b id="bankAmt">' + inr(t) + '</b> via IMPS / NEFT / UPI</div>' +
-      '<div class="bank-box"><div><span>Account Name</span><b>' + esc(s.bankHolder) + '</b></div><div><span>Bank</span><b>' + esc(s.bankName) + '</b></div><div><span>Account No.</span><b>' + esc(s.bankAcc) + ' <button type="button" class="lnk" data-act="copy" data-copy="' + esc(s.bankAcc) + '">Copy</button></b></div><div><span>IFSC Code</span><b>' + esc(s.bankIfsc) + ' <button type="button" class="lnk" data-act="copy" data-copy="' + esc(s.bankIfsc) + '">Copy</button></b></div></div></div>' : '') +
-    '<div id="utrWrap" class="' + (hasGw ? 'off' : '') + '"><label class="fld"><span>12-digit UTR / Transaction Reference ID</span><input class="inp" name="utr" inputmode="numeric" maxlength="16" placeholder="Enter UTR after payment" autocomplete="off"></label></div>' +
-    '<p class="err" id="coErr" role="alert"></p>' +
-    '<button class="btn block" id="coBtn" type="submit">Place Order</button></form>';
-}
-A.checkout = function () { if (!S.store) throw new Error('Store loading'); if (!cartLines().length) throw new Error('Bag empty'); if (S.bagM && !S.bagM.closed) S.bagM.close(); if (S.coM && !S.coM.closed) S.coM.close(); S.coM = openModal(checkoutHTML()); };
-C.coform = function () {
-  var sh = S.coM.sheet, fd = new FormData(sh.querySelector('form')), delType = fd.get('delType'), method = fd.get('method'), delFee = delType === 'priority' ? 49 : 0, tot = cartSubTotal() + delFee;
-  $('#coSum', sh).innerHTML = coSummary(delFee); $('#schedBox', sh).style.display = delType === 'scheduled' ? 'block' : 'none';
-  if ($('#upiAmt', sh)) $('#upiAmt', sh).textContent = inr(tot); if ($('#bankAmt', sh)) $('#bankAmt', sh).textContent = inr(tot);
-  if ($('#qrImg', sh) && !(getSettings().qrImg)) $('#qrImg', sh).src = qrURL(tot); if ($('#upiApp', sh)) $('#upiApp', sh).href = upiLink(tot);
-  if ($('#upiBox', sh)) $('#upiBox', sh).classList.toggle('off', method !== 'upi'); if ($('#bankBox', sh)) $('#bankBox', sh).classList.toggle('off', method !== 'bank');
-  if ($('#utrWrap', sh)) $('#utrWrap', sh).classList.toggle('off', method === 'cod' || method === 'gateway');
-};
-F.checkout = async function (form) {
-  var err = $('#coErr'), btn = $('#coBtn'); err.textContent = '';
-  var fd = new FormData(form), name = String(fd.get('name') || '').trim(), phone = normPhone(fd.get('phone')), address = String(fd.get('address') || '').trim(), delType = String(fd.get('delType') || 'standard'), schedDate = String(fd.get('schedDate') || ''), method = String(fd.get('method') || 'upi'), utr = String(fd.get('utr') || '').trim();
-  var delFee = delType === 'priority' ? 49 : 0, expected = cartSubTotal() + delFee;
-  if (name.length < 2) { err.textContent = 'Enter full name.'; return; }
-  if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = 'Enter valid 10-digit mobile.'; return; }
-  if (address.length < 10) { err.textContent = 'Enter full address.'; return; }
-  if ((method === 'upi' || method === 'bank') && !/^[A-Za-z0-9]{10,16}$/.test(utr)) { err.textContent = 'Enter valid 12-digit UTR.'; return; }
-  btn.disabled = true; btn.textContent = 'Processing…';
-  try {
-    if (method === 'gateway') {
-      var s = getSettings();
-      if (!window.Razorpay) { await new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'https://razorpay.com'; sc.onload = res; sc.onerror = function () { rej(new Error('Gateway failed')); }; document.head.appendChild(sc); }); }
-      utr = await new Promise(function (res, rej) { var rzp = new window.Razorpay({ key: s.gatewayKey, amount: Math.round(expected * 100), currency: 'INR', name: 'Dharohar', prefill: { name: name, contact: phone }, handler: function (resp) { res(resp.razorpay_payment_id); }, modal: { ondismiss: function () { rej(new Error('Cancelled')); } } }); rzp.open(); });
+  const SUPABASE_URL = "https://supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_zI4koSviMmda7l1tCnWILQ_GEDZo0N5";
+  const MERCHANT_UPI_ID = "paulpradip0381@ybl";
+  const STORE_NAME = "Dharohar Classic";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  let currentUser = null, userIsVip = false, selectedProduct = null, selectedVipPlan = null, pendingFactorId = null;
+  const canvas = document.getElementById('emberCanvas'), ctx = canvas.getContext('2d');
+  let particles = [], pointer = { x: -999, y: -999 };
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas); resizeCanvas();
+  window.addEventListener('mousemove', e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+  window.addEventListener('touchmove', e => { if (e.touches && e.touches[0]) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; } }, { passive: true });
+  for (let i = 0; i < 45; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.2 + 0.6, vx: (Math.random() - 0.5) * 0.4, vy: -(Math.random() * 0.6 + 0.2), color: i % 4 === 0 ? 'rgba(56,189,248,0.65)' : 'rgba(229,184,105,0.75)' });
+  function animateEmbers() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let p of particles) {
+      let dx = pointer.x - p.x, dy = pointer.y - p.y, dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 110) { p.x -= dx * 0.02; p.y -= dy * 0.02; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < 0) { p.y = canvas.height; p.x = Math.random() * canvas.width; }
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill();
     }
-    var o = await placeOrder({ name: name, phone: phone, address: address, delType: delType, schedDate: schedDate, method: method, utr: utr, expected: expected });
-    LS.set('dh_cust', { name: name, phone: phone, address: address }); S.cart = {}; saveCart(); updateBadge();
-    S.myIds = [o.id].concat(S.myIds.filter(function (x) { return x !== o.id; })).slice(0, 50); LS.set('dh_my', S.myIds); S.my[o.id] = o;
-    if (S.coM) S.coM.close();
-    openModal('<div class="mb" style="text-align:center;padding:28px 20px"><div class="ok-ic">✓</div><h3 class="serif" style="font-size:1.3rem">Order placed!</h3><p class="muted" style="margin:6px 0 8px">Order ID: <b class="utr">' + esc(o.id) + '</b></p><p class="muted" style="margin-bottom:14px">Expected Delivery: <b>' + esc(fmtDay(o.expectedDate)) + '</b></p><div class="row" style="justify-content:center"><button class="btn ghost" data-act="copy" data-copy="' + esc(o.id) + '">Copy ID</button><button class="btn" data-act="track-new" data-id="' + esc(o.id) + '">Track Order</button></div></div>');
-  } catch (ex) { err.textContent = (ex && ex.message) || 'Failed'; btn.disabled = false; btn.textContent = 'Place Order'; }
-};
-A['track-new'] = function (el) { S.expanded[el.dataset.id] = true; A.close(el); A['open-orders'](); };
-
-function myCardHTML(id) {
-  var o = S.my[id];
-  if (o === undefined) return '<div class="oc"><b>' + esc(id) + '</b><p class="muted">Loading…</p></div>';
-  if (o === null) return '<div class="oc"><b>' + esc(id) + '</b><p class="muted">Not found.</p><button class="lnk" data-act="my-forget" data-id="' + esc(id) + '">Remove</button></div>';
-  var pc = payChip(o), open = !!S.expanded[id], canCancel = o.status !== 'cancelled' && stepOf(o) < 5;
-  return '<div class="oc"><div class="oc-h"><div><b>' + esc(o.id) + '</b><div class="muted">' + fmtDate(o.createdAt) + ' · ' + inr(o.total) + '</div></div><span class="chip ' + pc + '">' + esc(pc) + '</span></div>' +
-    '<div class="muted" style="font-size:.82rem;margin-bottom:6px">📅 Expected: <b>' + esc(fmtDay(o.expectedDate)) + '</b> · ' + esc(o.deliveryLabel || 'Standard') + (o.delNote ? ' (' + esc(o.delNote) + ')' : '') + '</div>' +
-    '<ul class="items">' + (o.items || []).map(function (i) { return '<li><span>' + esc(i.name) + ' × ' + i.qty + '</span></li>'; }).join('') + '</ul>' +
-    progressHTML(o) + '<div class="oc-cur">' + esc(stepTitle(o)) + '</div>' + (open ? timelineHTML(o) : '') +
-    '<div class="row between" style="margin-top:8px"><button class="lnk" data-act="my-toggle" data-id="' + esc(id) + '">' + (open ? 'Hide steps' : 'View 6-step tracking') + '</button>' +
-    (canCancel ? '<button class="lnk" style="color:var(--terra-d)" data-act="cust-cancel" data-id="' + esc(id) + '">Cancel Order</button>' : '') + '</div></div>';
-}
-function myListHTML() { return S.myIds.length ? S.myIds.map(myCardHTML).join('') : '<div class="empty" style="padding:40px 10px">No orders yet.</div>'; }
-function renderMyList() { if (S.ordM && !S.ordM.closed) { var l = $('#myList', S.ordM.sheet); if (l) l.innerHTML = myListHTML(); } }
-A['open-orders'] = function () { if (S.ordM && !S.ordM.closed) return; S.ordM = openModal('<div class="mh"><h3 class="serif">My Orders</h3><button class="x" data-act="close">✕</button></div><div class="mb"><form class="lookup" data-form="lookup"><input class="inp" id="lkInput" placeholder="Order ID or 10-digit phone" maxlength="20"><button class="btn" type="submit">Track</button></form><div id="myList">' + myListHTML() + '</div></div>', 'drawer'); syncMy().catch(function () { }); };
-A['my-toggle'] = function (el) { S.expanded[el.dataset.id] = !S.expanded[el.dataset.id]; renderMyList(); };
-A['my-forget'] = function (el) { S.myIds = S.myIds.filter(function (x) { return x !== el.dataset.id; }); delete S.my[el.dataset.id]; LS.set('dh_my', S.myIds); renderMyList(); };
-A['cust-cancel'] = async function (el) {
-  var id = el.dataset.id, o = S.my[id]; if (!o || o.status === 'cancelled' || stepOf(o) >= 5) return;
-  var rsn = await dialog({ title: 'Cancel Order ' + id + '?', msg: 'Reason:', input: true, placeholder: 'Ordered by mistake', ok: 'Cancel Order', danger: true });
-  if (rsn === null) return;
-  var next = clone(o); next.status = 'cancelled'; next.cancelReason = rsn || 'Cancelled by customer'; next.updatedAt = now(); addLog(next, 'Cancelled by customer');
-  var r = await sb.from(CFG.TABLE).upsert({ id: oid(id), data: next }); if (r.error) throw r.error;
-  S.my[id] = next; renderMyList(); toast('Order cancelled');
-};
-F.lookup = async function () {
-  var v = $('#lkInput').value.trim().toUpperCase().replace(/\s/g, ''), q = /^DH[A-Z0-9]{8}$/.test(v) ? v : normPhone(v), found = await dbTrackOrders(q);
-  if (!found.length) throw new Error('No order found');
-  found.forEach(function (o) { S.my[o.id] = o; if (S.myIds.indexOf(o.id) < 0) S.myIds.push(o.id); });
-  S.myIds = S.myIds.slice(0, 50); LS.set('dh_my', S.myIds); if (found.length === 1) S.expanded[found.id] = true; renderMyList(); toast(found.length + ' found');
-};
-async function syncMy() { if (!sb || !S.myIds.length) return; for (var i = 0; i < Math.min(S.myIds.length, 10); i++) { var id = S.myIds[i], res = await dbTrackOrders(id); if (res && res) S.my[id] = res; } renderMyList(); }
-var taps = 0, tapT, fails = 0, lockUntil = 0;
-$('#logo').addEventListener('click', function () {
-  taps++; clearTimeout(tapT); tapT = setTimeout(function () { taps = 0; }, 2000);
-  if (taps >= 5) { taps = 0; if (S.auth) openDash(); else openPin(); }
-});
-function openPin() {
-  var m = openModal('<div class="mh"><h3 class="serif">Team Login</h3><button class="x" data-act="close">✕</button></div>' +
-    '<form class="mb" data-form="pin" autocomplete="off"><label class="fld"><span>Enter Admin or Staff PIN</span><input class="inp" id="pinIn" type="password" inputmode="numeric" maxlength="8" data-input="digits"></label>' +
-    '<p class="err" id="pinErr"></p><button class="btn block" id="pinBtn" type="submit">Unlock Dashboard</button></form>');
-  S.pinM = m; setTimeout(function () { var i = $('#pinIn'); if (i) i.focus(); }, 120);
-}
-F.pin = async function () {
-  var err = $('#pinErr'), btn = $('#pinBtn'), pin = $('#pinIn').value; err.textContent = '';
-  if (now() < lockUntil) { err.textContent = 'Locked. Wait ' + Math.ceil((lockUntil - now()) / 1000) + 's.'; return; }
-  if (!/^\d{4,8}$/.test(pin)) { err.textContent = 'PIN must be 4–8 digits.'; return; }
-  btn.disabled = true;
-  try {
-    var h = await hashPin(pin);
-    await ensureStoreSeeded();
-    var r = await dbVerifyPin(h);
-    if (!r || !r.role) { fails++; if (fails >= 5) { lockUntil = now() + 30000; fails = 0; } err.textContent = 'Incorrect PIN.'; btn.disabled = false; $('#pinIn').value = ''; return; }
-    fails = 0; S.auth = { role: r.role, hash: h, name: r.name };
-    if (S.pinM) S.pinM.close();
-    openDash();
-    S.orders = await dbAdminAction('get_all_orders'); refreshOrders(true);
-  } catch (e) { err.textContent = (e && e.message) || 'Login failed'; btn.disabled = false; }
-};
-A.logout = function () { S.auth = null; S.orders = []; if (S.dashM) S.dashM.close(); S.dashM = null; toast('Logged out'); };
-A['dash-close'] = function () { if (S.dashM) S.dashM.close(); };
-
-function openDash() {
-  if (!S.auth) return;
-  if (S.dashM && !S.dashM.closed) return;
-  S.dashTab = 'orders';
-  S.dashM = openModal('', 'full', { sticky: true });
-  renderDash();
-}
-function renderDash() {
-  if (!S.dashM || S.dashM.closed || !S.auth) return;
-  var tabs = [['orders', 'Orders']];
-  if (isAdmin()) tabs.push(['products', 'Products'], ['team', 'Staff PINs'], ['settings', 'Settings & Payments']);
-  S.dashM.sheet.innerHTML = '<div class="mh"><div class="row"><h3 class="serif">Dharohar Control</h3><span class="chip dark">' + (isAdmin() ? 'Admin' : 'Staff · ' + esc(S.auth.name)) + '</span></div>' +
-    '<div class="row"><button class="btn ghost sm" data-act="dash-close">Close</button><button class="btn dark sm" data-act="logout">Logout</button></div></div>' +
-        '<div class="dtabs">' + tabs.map(function (t) { return '<button class="' + (S.dashTab === t[0] ? 'on' : '') + '" data-act="dash-tab" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-
-    '<div class="mb" id="dashBody"></div>';
-  var b = $('#dashBody', S.dashM.sheet);
-  if (S.dashTab === 'products' && isAdmin()) { b.innerHTML = '<div class="row between" style="margin-bottom:12px"><b>Products</b><button class="btn sm" data-act="prod-new">+ Add Product</button></div><div id="prodList"></div>'; renderProdList(); }
-  else if (S.dashTab === 'team' && isAdmin()) { b.innerHTML = teamHTML(); renderStaffList(); }
-  else if (S.dashTab === 'settings' && isAdmin()) { S.editQrImg = getSettings().qrImg || ''; b.innerHTML = settingsHTML(); }
-  else { S.dashTab = 'orders'; b.innerHTML = ordersShellHTML(); refreshOrders(true); }
-}
-A['dash-tab'] = function (el) { S.dashTab = el.dataset.tab; renderDash(); };
-
-function ordersShellHTML() {
-  var fs = [['all', 'All'], ['verify', 'To Verify'], ['active', 'In Progress'], ['done', 'Delivered'], ['cancelled', 'Cancelled']];
-  return '<div class="stats" id="ordStats"></div><div class="filters" id="ordFilters">' + fs.map(function (f) { return '<button class="cat ' + (S.filter === f[0] ? 'on' : '') + '" data-act="ord-filter" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>' +
-    '<input class="inp" id="ordSearch" data-input="ordq" placeholder="Search Order ID, name or phone" style="margin-bottom:12px" value="' + esc(S.oq) + '"><div id="ordList"></div>';
-}
-I.ordq = function (el) { S.oq = el.value; refreshOrders(true); };
-A['ord-filter'] = function (el) { S.filter = el.dataset.f; $$('#ordFilters .cat').forEach(function (b) { b.classList.toggle('on', b.dataset.f === S.filter); }); refreshOrders(true); };
-function refreshOrders() {
-  if (!S.dashM || S.dashM.closed || S.dashTab !== 'orders') return;
-  var list = $('#ordList', S.dashM.sheet); if (!list) return;
-  var all = (S.orders || []).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
-  var cnt = { verify: 0, active: 0, done: 0, cancelled: 0 };
-  all.forEach(function (o) {
-    if (o.status === 'cancelled') cnt.cancelled++;
-    else { if (o.payStatus === 'pending') cnt.verify++; if (stepOf(o) < 6) cnt.active++; else cnt.done++; }
-  });
-  $('#ordStats', S.dashM.sheet).innerHTML = [['To Verify', cnt.verify], ['Active', cnt.active], ['Delivered', cnt.done], ['Cancelled', cnt.cancelled]].map(function (s) { return '<div class="stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>'; }).join('');
-  var q = S.oq.trim().toLowerCase();
-  var rows = all.filter(function (o) {
-    if (S.filter === 'cancelled' && o.status !== 'cancelled') return false;
-    if (S.filter !== 'cancelled' && S.filter !== 'all' && o.status === 'cancelled') return false;
-    if (S.filter === 'verify' && o.payStatus !== 'pending') return false;
-    if (S.filter === 'active' && stepOf(o) >= 6) return false;
-    if (S.filter === 'done' && stepOf(o) < 6) return false;
-    return !q || (String(o.id) + ' ' + (o.name || '') + ' ' + (o.phone || '')).toLowerCase().indexOf(q) > -1;
-  });
-  list.innerHTML = rows.length ? rows.map(staffCardHTML).join('') : '<div class="empty" style="padding:40px 10px">No orders to show</div>';
-}
-function staffCardHTML(o) {
-  var st = stepOf(o), isPrepaid = (o.method === 'upi' || o.method === 'bank' || o.method === 'gateway'), pc = payChip(o), id = esc(o.id), isCanc = o.status === 'cancelled', act = '';
-  if (!isCanc) {
-    if (isPrepaid && o.payStatus !== 'verified') {
-      act += '<button class="btn sm" data-act="verify" data-id="' + id + '">Verify Payment</button>';
-      if (o.payStatus !== 'hold') act += '<button class="btn ghost sm" data-act="hold" data-id="' + id + '">Hold</button>';
-    }
-    if (!isPrepaid && st === 1) act += '<button class="btn sm" data-act="accept" data-id="' + id + '">Accept COD Order</button>';
-    var canStep = isPrepaid ? o.payStatus === 'verified' : st >= 2;
-    if (canStep && st < 6) act += '<button class="btn sm" data-act="next" data-id="' + id + '">Next: ' + esc(STEP_T[st + 1]) + ' →</button>';
-    act += '<button class="btn ghost sm" data-act="ext-date" data-id="' + id + '">📅 Change/Extend Date</button>';
-    if (st < 6) act += '<button class="btn dark sm" data-act="admin-cancel" data-id="' + id + '">Cancel Order</button>';
-    if (isAdmin()) act += '<button class="btn dark sm" style="background:#8B1E1E" data-act="admin-del-ord" data-id="' + id + '">🗑️ Delete</button>';
+    requestAnimationFrame(animateEmbers);
   }
-  return '<div class="oc"><div class="oc-h"><div><b>' + id + '</b><div class="muted">' + fmtDate(o.createdAt) + ' · ' + inr(o.total) + ' · ' + esc(o.method.toUpperCase()) + '</div></div><span class="chip ' + pc + '">' + esc(pc) + '</span></div>' +
-    '<div class="muted" style="font-size:.82rem;margin-bottom:6px">📅 Delivery: <b>' + esc(fmtDay(o.expectedDate)) + '</b> (' + esc(o.deliveryLabel || 'Standard') + ')' + (o.delNote ? ' · Note: ' + esc(o.delNote) + ')' : '') + '</div>' +
-    '<div class="oc-cust"><b>' + esc(o.name) + '</b> · <a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a><br>' + esc(o.address) + '</div>' +
-    '<ul class="items">' + (o.items || []).map(function (i) { return '<li><span>' + esc(i.name) + ' × ' + i.qty + '</span><span>' + inr(i.price * i.qty) + '</span></li>'; }).join('') + '</ul>' +
-    (o.utr ? '<div class="row" style="margin:6px 0">UTR/Ref: <span class="utr">' + esc(o.utr) + '</span><button class="lnk" data-act="copy" data-copy="' + esc(o.utr) + '">Copy</button></div>' : '') +
-    progressHTML(o) + '<div class="oc-cur">' + esc(stepTitle(o)) + '</div>' +
-    '<div class="oc-act">' + act + '</div></div>';
-}
-async function runOrderUpdate(id, fn) {
-  var o = (S.orders || []).filter(function (x) { return x.id === id; }); if (!o) return;
-  var next = clone(o); fn(next); next.updatedAt = now();
-  var saved = await dbAdminAction('update_order', id, next);
-  S.orders = S.orders.map(function (x) { return x.id === id ? saved : x; });
-  refreshOrders(true); toast('Order updated');
-}
-A.verify = function (el) { return runOrderUpdate(el.dataset.id, function (o) { o.payStatus = 'verified'; o.note = ''; o.step = Math.max(stepOf(o), 2); addLog(o, 'Payment verified'); }); };
-A.hold = async function (el) {
-  var r = await dialog({ title: 'Put payment on hold', msg: 'Reason for customer:', input: true, placeholder: 'e.g. UTR mismatch', ok: 'Put on Hold' });
-  if (r !== null) return runOrderUpdate(el.dataset.id, function (o) { o.payStatus = 'hold'; o.note = r; o.step = 1; addLog(o, 'Payment on hold'); });
-};
-A.accept = function (el) { return runOrderUpdate(el.dataset.id, function (o) { o.step = 2; addLog(o, 'COD Order accepted'); }); };
-A.next = function (el) { return runOrderUpdate(el.dataset.id, function (o) { var n = Math.min(6, stepOf(o) + 1); if (o.method === 'cod' && n === 6) o.payStatus = 'cod_paid'; o.step = n; addLog(o, STEP_T[n]); }); };
-A['ext-date'] = async function (el) {
-  var o = (S.orders || []).filter(function (x) { return x.id === el.dataset.id; }); if (!o) return;
-  var nd = await dialog({ title: 'Change / Extend Delivery Date', msg: 'Select new expected delivery date:', input: true, inputType: 'date', val: o.expectedDate || addDaysStr(6), ok: 'Update Date' });
-  if (!nd) return;
-  var note = await dialog({ title: 'Optional Reason', msg: 'e.g. Extended by +3 days due to festival rush', input: true, placeholder: 'Optional note for customer', ok: 'Save' });
-  return runOrderUpdate(el.dataset.id, function (cur) { cur.expectedDate = nd; cur.delNote = note || 'Updated by team'; addLog(cur, 'Delivery date updated to ' + nd); });
-};A['admin-del-ord'] = async function (el) {
-  var id = el.dataset.id;
-  if (!(await dialog({ title: 'Delete Order ' + id + '?', msg: 'Delete permanently to save storage?', ok: 'Delete', danger: true }))) return;
-  await dbAdminAction('delete_order', id, {});
-  S.orders = (S.orders || []).filter(function (x) { return x.id !== id; });
-  refreshOrders(true); toast('Order deleted');
-};
-A['admin-cancel'] = async function (el) {
-  var r = await dialog({ title: 'Cancel Order?', msg: 'Enter cancellation reason:', input: true, placeholder: 'e.g. Out of stock / Customer requested', ok: 'Cancel Order', danger: true });
-  if (r !== null) return runOrderUpdate(el.dataset.id, function (o) { o.status = 'cancelled'; o.cancelReason = r || 'Cancelled by store'; addLog(o, 'Cancelled by team'); });
-};
-
-function renderProdList() {
-  var l = $('#prodList', S.dashM && S.dashM.sheet); if (!l) return;
-  l.innerHTML = prods().length ? prods().map(function (p) {
-    return '<div class="pr"><img src="' + imgSrc(p) + '" alt=""><div class="pi"><b>' + esc(p.name) + '</b><span class="muted">' + esc(p.cat) + ' · ' + inr(priceOf(p)) + '</span></div>' +
-      '<button class="btn ghost sm" data-act="prod-edit" data-id="' + esc(p.id) + '">Edit</button><button class="btn dark sm" data-act="prod-del" data-id="' + esc(p.id) + '">Delete</button></div>';
-  }).join('') : '<div class="empty" style="padding:30px">No products yet. Click + Add Product!</div>';
-}
-function prodFormHTML(p) {
-  p = p || { id: '', name: '', price: '', cat: '', desc: '', img: '', inStock: true };
-  return '<div class="mh"><h3 class="serif">' + (p.id ? 'Edit Product' : 'Add Product') + '</h3><button class="x" data-act="close">✕</button></div>' +
-    '<form class="mb" data-form="prod"><input type="hidden" name="id" value="' + esc(p.id) + '">' +
-    '<label class="fld"><span>Product Name</span><input class="inp" name="name" maxlength="80" value="' + esc(p.name) + '"></label>' +
-    '<label class="fld"><span>Price (₹)</span><input class="inp" name="price" inputmode="decimal" maxlength="9" value="' + esc(p.price) + '"></label>' +
-    '<label class="fld"><span>Category (Type any custom category or choose)</span><input class="inp" name="cat" list="catList" maxlength="40" placeholder="e.g. Bamboo Baskets, Clay Diyas" value="' + esc(p.cat) + '"><datalist id="catList"><option value="Clay & Terracotta"><option value="Bamboo Baskets"><option value="Serveware"></datalist></label>' +
-    '<label class="fld"><span>Description</span><textarea class="inp" name="desc" rows="3" maxlength="400">' + esc(p.desc) + '</textarea></label>' +
-    '<div class="fld"><span>Photo (auto-compressed)</span><div class="row"><img class="pe-img" id="peImg" src="' + imgSrc(p) + '" alt=""><div><input type="file" accept="image/*" data-change="pimg"><br><button type="button" class="lnk" data-act="pimg-clear">Remove photo</button></div></div></div>' +
-    '<label class="chk"><input type="checkbox" name="inStock"' + (p.inStock !== false ? ' checked' : '') + '> In stock</label>' +
-    '<p class="err" id="peErr"></p><button class="btn block" id="peBtn" type="submit">Save Product</button></form>';
-}
-A['prod-new'] = function () { S.editImg = ''; openModal(prodFormHTML()); };
-A['prod-edit'] = function (el) { var p = getP(el.dataset.id); if (!p) return; S.editImg = p.img || ''; openModal(prodFormHTML(p)); };
-C.pimg = async function (el) { var f = el.files && el.files; if (!f) return; S.editImg = await compressImage(f); $('#peImg').src = S.editImg; toast('Photo ready'); };
-A['pimg-clear'] = function () { S.editImg = ''; $('#peImg').src = placeholder(''); };
-F.prod = async function (form) {
-  var fd = new FormData(form), err = $('#peErr'), btn = $('#peBtn'); err.textContent = '';
-  var id = String(fd.get('id') || ''), name = String(fd.get('name') || '').trim(), price = Math.round(parseFloat(fd.get('price')) * 100) / 100,
-    cat = String(fd.get('cat') || 'Handcrafted').trim(), desc = String(fd.get('desc') || '').trim(), stock = fd.get('inStock') === 'on';
-  if (name.length < 2) { err.textContent = 'Enter product name.'; return; }
-  if (!isFinite(price) || price <= 0) { err.textContent = 'Enter valid price.'; return; }
-  btn.disabled = true;
-  try {
-    var full = await dbAdminAction('get_full_store');
-    var item = { id: id || uid('p'), name: name, price: price, cat: cat, desc: desc, img: S.editImg || '', inStock: stock };
-    full.products = full.products || [];
-    var idx = -1; full.products.forEach(function (x, k) { if (x.id === item.id) idx = k; });
-    if (idx > -1) full.products[idx] = item; else full.products.push(item);
-    await dbAdminAction('update_main', '', full);
-    await sync(); A.close(form); renderProdList(); toast('Product saved!');
-  } catch (e) { err.textContent = e.message; btn.disabled = false; }
-};
-A['prod-del'] = async function (el) {
-  var p = getP(el.dataset.id); if (!p) return;
-  if (!(await dialog({ title: 'Delete ' + p.name + '?', msg: 'Removed for all customers immediately.', ok: 'Delete', danger: true }))) return;
-  var full = await dbAdminAction('get_full_store');
-  full.products = (full.products || []).filter(function (x) { return x.id !== p.id; });
-  await dbAdminAction('update_main', '', full);
-  await sync(); renderProdList(); toast('Deleted');
-};
-
-function teamHTML() {
-  return '<div class="grid2"><div class="panel"><h4 class="sec" style="margin-top:0">Add Staff PIN</h4><form data-form="staff" autocomplete="off">' +
-    '<label class="fld"><span>Staff Name</span><input class="inp" name="name" maxlength="30"></label>' +
-    '<label class="fld"><span>PIN (4 to 8 digits)</span><input class="inp" name="pin" inputmode="numeric" maxlength="8" data-input="digits"></label>' +
-    '<p class="err" id="stErr"></p><button class="btn" type="submit">Add Staff</button></form></div>' +
-    '<div class="panel"><h4 class="sec" style="margin-top:0">Active Staff</h4><div id="staffList"></div></div></div>';
-}
-async function renderStaffList() {
-  var l = $('#staffList', S.dashM && S.dashM.sheet); if (!l) return;
-  var full = await dbAdminAction('get_full_store'), st = full.staff || [];
-  l.innerHTML = st.length ? st.map(function (s) { return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(s.name) + '</span><button class="btn dark sm" data-act="staff-del" data-id="' + esc(s.id) + '">Remove</button></div>'; }).join('') : '<p class="muted">No staff PINs yet.</p>';
-}
-F.staff = async function (form) {
-  var fd = new FormData(form), err = $('#stErr'), name = String(fd.get('name') || '').trim(), pin = String(fd.get('pin') || ''); err.textContent = '';
-  if (name.length < 2 || !/^\d{4,8}$/.test(pin)) { err.textContent = 'Enter valid name and 4–8 digit PIN.'; return; }
-  var h = await hashPin(pin), full = await dbAdminAction('get_full_store');
-  full.staff = full.staff || [];
-  if (full.adminHash === h || full.staff.some(function (s) { return s.hash === h; })) { err.textContent = 'PIN already in use.'; return; }
-  full.staff.push({ id: uid('st'), name: name, hash: h, at: now() });
-  await dbAdminAction('update_main', '', full);
-  form.reset(); renderStaffList(); toast('Staff added');
-};
-A['staff-del'] = async function (el) {
-  if (!(await dialog({ title: 'Remove Staff PIN?', ok: 'Remove', danger: true }))) return;
-  var full = await dbAdminAction('get_full_store');
-  full.staff = (full.staff || []).filter(function (s) { return s.id !== el.dataset.id; });
-  await dbAdminAction('update_main', '', full);
-  renderStaffList(); toast('Removed');
-};
-
-function settingsHTML() {
-  var s = getSettings();
-  return '<div class="grid2">' +
-    '<div class="panel"><h4 class="sec" style="margin-top:0">UPI, Real QR & Gateway</h4><form data-form="paysettings">' +
-    '<label class="fld"><span>UPI ID</span><input class="inp" name="upiId" value="' + esc(s.upiId) + '"></label>' +
-    '<label class="fld"><span>Payee Name</span><input class="inp" name="payee" value="' + esc(s.payee) + '"></label>' +
-    '<div class="fld"><span>Upload Real Bank/Paytm/GPay QR Photo (Recommended)</span><input type="file" accept="image/*" data-change="qrimg">' + (S.editQrImg ? '<br><button type="button" class="lnk" data-act="qrimg-clear">Remove uploaded QR</button>' : '') + '</div>' +
-    '<label class="fld"><span>Payment Gateway Key ID (Paytm/Razorpay - Optional for Auto-Confirm)</span><input class="inp" name="gatewayKey" placeholder="rzp_live_..." value="' + esc(s.gatewayKey) + '"></label>' +
-    '<label class="fld"><span>Business Gmail Alert Key (Web3Forms Access Key)</span><input class="inp" name="web3Key" placeholder="Paste Web3Forms key" value="' + esc(s.web3Key) + '"></label>' +
-    '<h4 class="sec">Direct Bank Transfer (Optional)</h4>' +
-    '<label class="fld"><span>Account Holder Name</span><input class="inp" name="bankHolder" value="' + esc(s.bankHolder) + '"></label>' +
-    '<label class="fld"><span>Bank Name</span><input class="inp" name="bankName" value="' + esc(s.bankName) + '"></label>' +
-    '<label class="fld"><span>Account Number</span><input class="inp" name="bankAcc" value="' + esc(s.bankAcc) + '"></label>' +
-    '<label class="fld"><span>IFSC Code</span><input class="inp" name="bankIfsc" value="' + esc(s.bankIfsc) + '"></label>' +
-    '<h4 class="sec">Storefront Heading</h4>' +
-    '<label class="fld"><span>Main Heading</span><input class="inp" name="heroTitle" value="' + esc(s.heroTitle) + '"></label>' +
-    '<label class="fld"><span>Subtitle</span><input class="inp" name="heroSub" value="' + esc(s.heroSub) + '"></label>' +
-    '<p class="err" id="psErr"></p><button class="btn" type="submit">Save All Settings</button></form></div>' +
-    '<div class="panel"><h4 class="sec" style="margin-top:0">Change Admin PIN</h4><form data-form="adminpin" autocomplete="off">' +
-    '<label class="fld"><span>Current PIN</span><input class="inp" type="password" name="cur" inputmode="numeric" maxlength="8" data-input="digits"></label>' +
-    '<label class="fld"><span>New PIN (4–8 digits)</span><input class="inp" type="password" name="n1" inputmode="numeric" maxlength="8" data-input="digits"></label>' +
-    '<label class="fld"><span>Confirm New PIN</span><input class="inp" type="password" name="n2" inputmode="numeric" maxlength="8" data-input="digits"></label>' +
-    '<p class="err" id="apErr"></p><button class="btn" type="submit">Change Admin PIN</button></form></div></div>';
-}
-C.qrimg = async function (el) { var f = el.files && el.files; if (!f) return; S.editQrImg = await compressImage(f); toast('QR image ready — click Save All Settings'); };
-A['qrimg-clear'] = function () { S.editQrImg = ''; toast('QR cleared — click Save All Settings'); };
-F.paysettings = async function (form) {
-  var fd = new FormData(form), err = $('#psErr'); err.textContent = '';
-  try {
-    var full = await dbAdminAction('get_full_store');
-    full.settings = {
-      upiId: String(fd.get('upiId') || '').trim(), payee: String(fd.get('payee') || '').trim(), qrImg: S.editQrImg || '',
-      gatewayKey: String(fd.get('gatewayKey') || '').trim(), web3Key: String(fd.get('web3Key') || '').trim(),
-      bankHolder: String(fd.get('bankHolder') || '').trim(), bankName: String(fd.get('bankName') || '').trim(),
-      bankAcc: String(fd.get('bankAcc') || '').trim(), bankIfsc: String(fd.get('bankIfsc') || '').trim(),
-      heroEye: 'Handcrafted with care',
-      heroTitle: String(fd.get('heroTitle') || '').trim() || DEFAULT_SETTINGS.heroTitle,
-      heroSub: String(fd.get('heroSub') || '').trim() || DEFAULT_SETTINGS.heroSub
-    };
-    await dbAdminAction('update_main', '', full);
-    await sync(); toast('All settings saved!');
-  } catch (e) { err.textContent = e.message; }
-};
-F.adminpin = async function (form) {
-  var fd = new FormData(form), err = $('#apErr'), cur = String(fd.get('cur')), n1 = String(fd.get('n1')), n2 = String(fd.get('n2')); err.textContent = '';
-  if (!/^\d{4,8}$/.test(n1) || n1 !== n2) { err.textContent = 'Check new PIN (4–8 digits, must match).'; return; }
-  if (await hashPin(cur) !== S.auth.hash) { err.textContent = 'Current PIN is incorrect.'; return; }
-  var nh = await hashPin(n1), full = await dbAdminAction('get_full_store');
-  full.adminHash = nh;
-  await dbAdminAction('update_main', '', full);
-  S.auth.hash = nh; form.reset(); toast('Admin PIN changed!');
-};
-
-function applyStore(pub) {
-  var sig = JSON.stringify(pub);
-  if (S.store && sig === S.storeSig) return;
-  S.storeSig = sig; S.store = pub; S.loadErr = '';
-  pruneCart(); renderGrid(); updateBadge(); renderBag();
-}
-async function sync() {
-  if (!sb || S.syncing) return;
-  S.syncing = true;
-  try {
-    var pub = await ensureStoreSeeded();
-    S.fails = 0; setBanner('');
-    applyStore(pub);
-    if (S.auth) {
-      var ords = await dbAdminAction('get_all_orders');
-      if (JSON.stringify(ords) !== S.ordSig) { S.ordSig = JSON.stringify(ords); S.orders = ords; refreshOrders(); }
+  animateEmbers();
+  function escapeHTML(str) { return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  async function initApp() {
+    setTimeout(() => document.getElementById('preloader').classList.add('fade-out'), 650);
+    const { data: { session } } = await sb.auth.getSession();
+    currentUser = session?.user || null; updateHeaderUI(); await checkVipStatus(); loadAdBanner(); loadProducts();
+  }
+  function updateHeaderUI() {
+    const authBtn = document.getElementById('authBtn');
+    if (currentUser) { authBtn.textContent = (userIsVip ? "VIP " : "") + "Logout"; authBtn.onclick = async () => { await sb.auth.signOut(); location.reload(); }; }
+  }
+  async function checkVipStatus() {
+    if (!currentUser) return;
+    const { data } = await sb.rpc('is_active_vip', { p_user_id: currentUser.id });
+    userIsVip = Boolean(data); updateHeaderUI();
+    if (userIsVip) document.getElementById('siteAdSlot').classList.add('hidden');
+  }
+  async function loadAdBanner() {
+    if (userIsVip) return;
+    const { data } = await sb.from('site_ads').select('*').eq('id', 1).single();
+    if (data && data.is_active) { document.getElementById('adTitleText').textContent = data.banner_title; document.getElementById('adTargetLink').href = data.target_link || '#'; }
+    else document.getElementById('siteAdSlot').classList.add('hidden');
+  }
+  /* END PART 5 */
+    async function loadProducts() {
+    const { data, error } = await sb.from('products').select('*').eq('is_active', true).order('created_at', { ascending: false });
+    const grid = document.getElementById('productGrid');
+    if (error || !data || data.length === 0) { grid.innerHTML = "<p>No products live yet. Add items from Admin Vault.</p>"; return; }
+    grid.innerHTML = data.map(p => `<div class="card"><img src="${escapeHTML(p.image_url || 'https://placeholder.com')}" alt="Product" /><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price">Rs. ${p.price}</div><div class="stock ${p.stock > 0 ? '' : 'out'}">${p.stock > 0 ? 'In Stock: ' + p.stock + ' sets' : 'Out of Stock'}</div><button class="btn btn-primary" ${p.stock <= 0 ? 'disabled' : ''} onclick='openCheckout(${JSON.stringify(p)})'>${p.stock > 0 ? 'Buy Now' : 'Sold Out'}</button></div></div>`).join('');
+  }
+  function openAuthModal() { document.getElementById('authModal').classList.add('active'); }
+  function openPrivacyModal() { document.getElementById('privacyModal').classList.add('active'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+  async function sendEmailOTP() {
+    const email = document.getElementById('loginEmail').value.trim(), consent = document.getElementById('otpConsent').checked;
+    if (!email) return alert("Enter a valid Gmail address");
+    if (!consent) return alert("Please accept the DPDP Act 2023 consent checkbox.");
+    const btn = document.getElementById('sendOtpBtn'); btn.disabled = true; btn.textContent = "Checking Firewall...";
+    const { data: limitCheck, error: limErr } = await sb.rpc('check_daily_otp_limit', { p_email: email });
+    if (limErr || !limitCheck?.allowed) { btn.disabled = false; btn.textContent = "Send OTP"; return alert(limitCheck?.reason || "Daily 15 OTP limit reached!"); }
+    const { error } = await sb.auth.signInWithOtp({ email });
+    btn.disabled = false; btn.textContent = "Send OTP";
+    if (error) return alert(error.message);
+    document.getElementById('otpVerifySection').classList.remove('hidden');
+    alert("OTP sent to your Gmail. Remaining OTPs today: " + limitCheck.remaining);
+  }
+  async function verifyEmailOTP() {
+    const email = document.getElementById('loginEmail').value.trim(), token = document.getElementById('otpCode').value.trim();
+    const { data, error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+    if (error) return alert("Invalid OTP: " + error.message);
+    currentUser = data.user; closeModal('authModal'); await checkVipStatus(); alert("OTP Verified!");
+  }
+  function openVipModal(planName, amount) {
+    if (!currentUser) return openAuthModal();
+    selectedVipPlan = { name: planName, amount };
+    document.getElementById('vipPlanTitle').textContent = "Activate " + planName;
+    document.getElementById('vipAmountText').textContent = "Pay Exact: Rs. " + amount + " | UPI: " + MERCHANT_UPI_ID;
+    const upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(STORE_NAME)}&am=${amount}&cu=INR`;
+    document.getElementById('vipQrImg').src = `https://qrserver.com{encodeURIComponent(upiLink)}`;
+    document.getElementById('vipModal').classList.add('active');
+  }
+  async function submitVipRequest() {
+    const utr = document.getElementById('vipUtrInput').value.trim();
+    if (utr.length < 8) return alert("Enter a valid 12-digit UPI UTR number.");
+    const { error } = await sb.from('vip_memberships').insert([{ user_id: currentUser.id, user_email: currentUser.email, plan_name: selectedVipPlan.name, amount_paid: selectedVipPlan.amount, utr_number: utr }]);
+    if (error) return alert("Error: " + error.message);
+    closeModal('vipModal'); alert("VIP Request submitted. Free Express Delivery activates once verified.");
+  }
+  function openCheckout(product) {
+    if (!currentUser) { openAuthModal(); return; }
+    selectedProduct = product; document.getElementById('chkTitle').textContent = product.name;
+    document.getElementById('chkQty').value = 1; document.getElementById('chkSpeed').value = 'standard';
+    document.getElementById('vipActiveBanner').classList.toggle('hidden', !userIsVip);
+    recalcTotal(); togglePaymentBox(); document.getElementById('checkoutModal').classList.add('active');
+  }
+  function calcDelivery(qty, speed) {
+    if (speed === 'standard' || userIsVip) return 0;
+    if (qty <= 5) return 99; if (qty <= 15) return 149; if (qty <= 21) return 199; if (qty <= 35) return 249; return 499;
+  }
+  function recalcTotal() {
+    const qty = Math.max(1, parseInt(document.getElementById('chkQty').value || 1)), speed = document.getElementById('chkSpeed').value;
+    const itemTotal = selectedProduct.price * qty, del = calcDelivery(qty, speed), total = itemTotal + del;
+    document.getElementById('sumItem').textContent = "Rs. " + itemTotal;
+    document.getElementById('sumDel').textContent = del === 0 ? (userIsVip && speed === 'fast' ? "VIP FREE (Rs. 0)" : "FREE (Rs. 0)") : "Rs. " + del;
+    document.getElementById('sumTotal').textContent = "Rs. " + total;
+    const upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(STORE_NAME)}&am=${total}&cu=INR`;
+    document.getElementById('upiQrImg').src = `https://qrserver.com{encodeURIComponent(upiLink)}`;
+    document.getElementById('upiIdDisplay').textContent = "UPI ID: " + MERCHANT_UPI_ID;
+  }
+  function togglePaymentBox() { document.getElementById('upiBox').classList.toggle('hidden', document.getElementById('chkPayMethod').value !== 'upi_gateway'); }
+  async function submitSecureOrder() {
+    const btn = document.getElementById('placeOrderBtn'); if (btn.disabled) return;
+    if (!document.getElementById('chkConsent').checked) return alert("Please tick the DPDP Act 2023 delivery consent checkbox.");
+    const qty = parseInt(document.getElementById('chkQty').value || 1), speed = document.getElementById('chkSpeed').value;
+    const name = document.getElementById('chkName').value.trim(), phone = document.getElementById('chkPhone').value.trim();
+    const address = document.getElementById('chkAddress').value.trim(), method = document.getElementById('chkPayMethod').value, utr = document.getElementById('chkUtr').value.trim();
+    if (!name || phone.length < 10 || !address) return alert("Fill name, 10-digit mobile, and full address.");
+    if (method === 'upi_gateway' && utr.length < 8) return alert("Valid 12-digit UPI UTR number is required.");
+    btn.disabled = true; btn.textContent = "Locking Stock...";
+    const { data, error } = await sb.rpc('place_secure_order', { p_idempotency_key: crypto.randomUUID(), p_customer_name: name, p_customer_phone: phone, p_shipping_address: address, p_product_id: selectedProduct.id, p_quantity: qty, p_delivery_speed: speed, p_payment_method: method, p_utr_number: method === 'upi_gateway' ? utr : null });
+    btn.disabled = false; btn.textContent = "Confirm & Place Order";
+    if (error) return alert("Order Failed: " + error.message);
+    closeModal('checkoutModal'); loadProducts(); alert("Order Booked Successfully! Order ID: " + data.order_id.slice(0,8));
+  }
+  async function openMyOrders() {
+    if (!currentUser) return openAuthModal();
+    document.getElementById('ordersModal').classList.add('active');
+    const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+    const box = document.getElementById('myOrdersList');
+    if (error || !data.length) { box.innerHTML = "<p>No orders found yet.</p>"; return; }
+    box.innerHTML = data.map(o => `<div class="summary-box"><div><strong>Order #${o.id.slice(0,8)}</strong> &mdash; Qty: ${o.quantity} (${o.delivery_speed})</div><div>Total: <strong>Rs. ${o.total_amount}</strong> | Payment: <span class="badge ${o.payment_status==='verified'?'badge-verified':'badge-pending'}">${o.payment_status}</span></div><div style="font-size:0.8rem; color:var(--muted);">Status: ${o.order_status}</div></div>`).join('');
+  }
+  async function openAdminPanel() {
+    document.getElementById('adminModal').classList.add('active');
+    const { data: lockStatus } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: false });
+    const banner = document.getElementById('adminLockBanner');
+    if (lockStatus && !lockStatus.allowed) { banner.textContent = lockStatus.reason; banner.classList.remove('hidden'); document.getElementById('admLoginBtn').disabled = true; }
+    else { banner.classList.add('hidden'); document.getElementById('admLoginBtn').disabled = false; }
+  }
+  async function adminPasswordLogin() {
+    const email = document.getElementById('admEmail').value.trim().toLowerCase(), password = document.getElementById('admPass').value;
+    if (!email || !password) return alert("Enter Admin Gmail and Password.");
+    const { data: preCheck } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: false });
+    if (preCheck && !preCheck.allowed) return alert(preCheck.reason);
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      const { data: failRes } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: true });
+      if (failRes?.trigger_alert) { await sb.functions.invoke('security-mailer', { body: { action: 'admin_lockout_alert' } }); openAdminPanel(); return alert("5 Failed Attempts! Admin locked for 3 hours and alert sent to all admin Gmail accounts."); }
+      return alert("Wrong Password! Remaining attempts: " + (failRes?.remaining_attempts ?? 0));
     }
-    if (S.myIds.length && S.ordM && !S.ordM.closed) await syncMy();
-  } catch (e) {
-    S.fails++;
-    if (!S.store) { S.loadErr = 'Could not load store. Check connection.'; renderGrid(); }
-    else if (S.fails >= 2) setBanner('Connection issue. Retrying…');
-  } finally { S.syncing = false; }
-}
-
-updateBadge(); renderGrid();
-$('#search').addEventListener('input', function (e) { S.q = e.target.value; renderGrid(); });
-sync();
-setInterval(function () { if (!document.hidden) sync(); }, POLL_MS);
-document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
-})();
+    currentUser = data.user; updateHeaderUI(); document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('mfaGateBox').classList.remove('hidden'); setupOrPromptMFA();
+  }
+    async function openAdminPanel() {
+    document.getElementById('adminModal').classList.add('active');
+    const { data: lockStatus } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: false });
+    const banner = document.getElementById('adminLockBanner');
+    if (lockStatus && !lockStatus.allowed) { banner.textContent = lockStatus.reason; banner.classList.remove('hidden'); document.getElementById('admLoginBtn').disabled = true; }
+    else { banner.classList.add('hidden'); document.getElementById('admLoginBtn').disabled = false; }
+  }
+  async function adminPasswordLogin() {
+    const email = document.getElementById('admEmail').value.trim().toLowerCase(), password = document.getElementById('admPass').value;
+    if (!email || !password) return alert("Enter Admin Gmail and Password.");
+    const { data: preCheck } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: false });
+    if (preCheck && !preCheck.allowed) return alert(preCheck.reason);
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      const { data: failRes } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: true });
+      if (failRes?.trigger_alert) { await sb.functions.invoke('security-mailer', { body: { action: 'admin_lockout_alert' } }); openAdminPanel(); return alert("5 Failed Attempts! Admin locked for 3 hours and alert sent to all admin Gmail accounts."); }
+      return alert("Wrong Password! Remaining attempts: " + (failRes?.remaining_attempts ?? 0));
+    }
+    currentUser = data.user; updateHeaderUI(); document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('mfaGateBox').classList.remove('hidden'); setupOrPromptMFA();
+  }
+  function openRecoveryMode() { document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('adminRecoveryGate').classList.remove('hidden'); }
+  function backToAdminLogin() { document.getElementById('adminRecoveryGate').classList.add('hidden'); document.getElementById('adminLoginGate').classList.remove('hidden'); }
+  async function triggerDualRecoveryOTP() {
+    const email1 = document.getElementById('recEmail1').value, email2 = document.getElementById('recEmail2').value;
+    if (email1 === email2) return alert("Select 2 different Gmail accounts.");
+    const { data, error } = await sb.functions.invoke('security-mailer', { body: { action: 'send_dual_recovery_otp', email1, email2 } });
+    if (error || data?.error) return alert("Error: " + (data?.error || error.message));
+    document.getElementById('dualOtpInputs').classList.remove('hidden'); alert("Separate OTPs sent to both Gmail accounts.");
+  }
+    async function verifyDualRecovery() {
+    const { error } = await sb.rpc('verify_dual_recovery_otp', { p_email_1: document.getElementById('recEmail1').value, p_email_2: document.getElementById('recEmail2').value, p_otp_1: document.getElementById('recOtp1').value.trim(), p_otp_2: document.getElementById('recOtp2').value.trim() });
+    if (error) return alert(error.message);
+    alert("2-of-3 Recovery Verified! 3-Hour Lock Reset."); backToAdminLogin(); openAdminPanel();
+  }
+  async function setupOrPromptMFA() {
+    const { data: factors } = await sb.auth.mfa.listFactors();
+    const totp = factors?.totp?.[0];
+    if (!totp) {
+      const { data: enrolled, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Dharohar Classic Admin' });
+      if (!error) { pendingFactorId = enrolled.id; document.getElementById('mfaEnrollArea').classList.remove('hidden'); document.getElementById('mfaQrImg').src = enrolled.totp.qr_code; }
+    } else pendingFactorId = totp.id;
+  }
+  async function verifyAdmin2FA() {
+    const code = document.getElementById('mfaTotpInput').value.trim();
+    if (code.length !== 6) return alert("Enter 6-digit Authenticator code");
+    const { data: challenge, error: chErr } = await sb.auth.mfa.challenge({ factorId: pendingFactorId });
+    if (chErr) return alert(chErr.message);
+    const { error: verErr } = await sb.auth.mfa.verify({ factorId: pendingFactorId, challengeId: challenge.id, code });
+    if (verErr) { await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: true }); return alert("Invalid 2FA Code: " + verErr.message); }
+    document.getElementById('mfaGateBox').classList.add('hidden'); document.getElementById('adminControls').classList.remove('hidden'); loadAdminVips(); loadAdminOrders();
+  }
+  async function adminAddProduct() {
+    const name = document.getElementById('newProdName').value.trim(), price = parseFloat(document.getElementById('newProdPrice').value), stock = parseInt(document.getElementById('newProdStock').value), image_url = document.getElementById('newProdImg').value.trim();
+    if (!name || isNaN(price) || isNaN(stock)) return alert("Fill all product details correctly");
+    const { error } = await sb.from('products').insert([{ name, price, stock, image_url }]);
+    if (error) return alert("Error: " + error.message); alert("Product Published Live!"); loadProducts();
+  }
+  async function adminUpdateAd() {
+    const title = document.getElementById('admAdTitle').value.trim(), link = document.getElementById('admAdLink').value.trim();
+    if (!title) return alert("Enter Ad headline");
+    const { error } = await sb.from('site_ads').update({ banner_title: title, target_link: link || '#' }).eq('id', 1);
+    if (error) return alert(error.message); alert("Ad Banner Updated!"); loadAdBanner();
+  }
+  async function loadAdminVips() {
+    const { data } = await sb.from('vip_memberships').select('*').order('created_at', { ascending: false });
+    const box = document.getElementById('adminVipList');
+    if (!data || !data.length) { box.innerHTML = "<p style='font-size:0.8rem;'>No VIP requests yet.</p>"; return; }
+    box.innerHTML = data.map(v => { const days = v.amount_paid >= 501 ? 365 : (v.amount_paid >= 251 ? 90 : 30); return `<div class="summary-box"><div><strong>${escapeHTML(v.user_email)}</strong> &mdash; ${escapeHTML(v.plan_name)}</div><div>UTR: <strong>${escapeHTML(v.utr_number)}</strong> | Status: <span class="badge ${v.status==='active'?'badge-verified':'badge-pending'}">${v.status}</span></div><div style="margin-top:6px; display:flex; gap:8px;"><button class="btn btn-primary" style="padding:5px; font-size:0.78rem;" onclick="approveVip('${v.id}', ${days}, 'active')">Approve (${days}d)</button><button class="btn btn-outline" style="padding:5px; font-size:0.78rem;" onclick="approveVip('${v.id}', 0, 'rejected')">Reject</button></div></div>`; }).join('');
+  }
+  async function approveVip(id, days, status) { const { error } = await sb.rpc('admin_approve_vip', { p_vip_id: id, p_days: days, p_status: status }); if (error) return alert(error.message); loadAdminVips(); }
+  async function loadAdminOrders() {
+    const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+    const box = document.getElementById('adminOrdersList');
+    if (error || !data.length) { box.innerHTML = "<p>No orders found.</p>"; return; }
+    box.innerHTML = data.map(o => `<div class="summary-box"><div><strong>${escapeHTML(o.customer_name)}</strong> (${escapeHTML(o.customer_phone)})</div><div style="font-size:0.8rem; color:var(--muted);">${escapeHTML(o.shipping_address)}</div><div style="margin:5px 0;">Qty: ${o.quantity} | Total: <strong>Rs. ${o.total_amount}</strong> | UTR: <strong>${escapeHTML(o.utr_number || 'COD')}</strong></div><div>Status: <span class="badge ${o.payment_status==='verified'?'badge-verified':'badge-pending'}">${o.payment_status}</span></div><div style="margin-top:8px; display:flex; gap:8px;"><button class="btn btn-primary" style="padding:6px; font-size:0.8rem;" onclick="verifyOrderPayment('${o.id}', 'verified', 'confirmed')">Approve &amp; Confirm</button><button class="btn btn-outline" style="padding:6px; font-size:0.8rem;" onclick="verifyOrderPayment('${o.id}', 'rejected', 'cancelled')">Reject Fake</button></div></div>`).join('');
+  }
+  async function verifyOrderPayment(orderId, payStatus, ordStatus) { const { error } = await sb.rpc('admin_verify_payment', { p_order_id: orderId, p_new_payment_status: payStatus, p_new_order_status: ordStatus }); if (error) return alert(error.message); loadAdminOrders(); }
+  initApp();
 </script>
 </body>
 </html>
