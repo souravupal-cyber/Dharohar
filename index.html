@@ -508,26 +508,7 @@
       return alert("Wrong Password! Remaining attempts: " + (failRes?.remaining_attempts ?? 0));
     }
     currentUser = data.user; updateHeaderUI(); document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('mfaGateBox').classList.remove('hidden'); setupOrPromptMFA();
-  }
-    async function openAdminPanel() {
-    document.getElementById('adminModal').classList.add('active');
-    const { data: lockStatus } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: false });
-    const banner = document.getElementById('adminLockBanner');
-    if (lockStatus && !lockStatus.allowed) { banner.textContent = lockStatus.reason; banner.classList.remove('hidden'); document.getElementById('admLoginBtn').disabled = true; }
-    else { banner.classList.add('hidden'); document.getElementById('admLoginBtn').disabled = false; }
-  }
-  async function adminPasswordLogin() {
-    const email = document.getElementById('admEmail').value.trim().toLowerCase(), password = document.getElementById('admPass').value;
-    if (!email || !password) return alert("Enter Admin Gmail and Password.");
-    const { data: preCheck } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: false });
-    if (preCheck && !preCheck.allowed) return alert(preCheck.reason);
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) {
-      const { data: failRes } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: true });
-      if (failRes?.trigger_alert) { await sb.functions.invoke('security-mailer', { body: { action: 'admin_lockout_alert' } }); openAdminPanel(); return alert("5 Failed Attempts! Admin locked for 3 hours and alert sent to all admin Gmail accounts."); }
-      return alert("Wrong Password! Remaining attempts: " + (failRes?.remaining_attempts ?? 0));
-    }
-    currentUser = data.user; updateHeaderUI(); document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('mfaGateBox').classList.remove('hidden'); setupOrPromptMFA();
+  }'); document.getElementById('mfaGateBox').classList.remove('hidden'); setupOrPromptMFA();
   }
   function openRecoveryMode() { document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('adminRecoveryGate').classList.remove('hidden'); }
   function backToAdminLogin() { document.getElementById('adminRecoveryGate').classList.add('hidden'); document.getElementById('adminLoginGate').classList.remove('hidden'); }
