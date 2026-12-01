@@ -72,3 +72,145 @@
     .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
     .btn-danger { background: var(--red); color: #fff; }
     /* END PART 2 */
+    /* Diagonal Split Liquid Login & Access Granted */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(20, 26, 22, 0.72); backdrop-filter: blur(8px); z-index: 100; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .modal.active { display: flex; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; width: 100%; max-width: 460px; padding: 22px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; }
+    .split-card { padding: 0; overflow: hidden; max-width: 520px; }
+    .split-banner { background: linear-gradient(135deg, var(--sage), var(--sage-dark)); color: #fff; padding: 26px 22px 34px; clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); transition: all 0.55s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+    .split-card.otp-mode .split-banner { background: linear-gradient(135deg, #2e4a36, var(--sage)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%); }
+    .split-body { padding: 16px 22px 24px; }
+
+    /* Access Granted Overlay */
+    .access-overlay { display: none; position: fixed; inset: 0; background: #070d0a; z-index: 200; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+    .access-overlay.show { display: flex; }
+    .check-ring { width: 76px; height: 76px; border-radius: 50%; border: 3px solid #34d399; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #34d399; box-shadow: 0 0 28px rgba(52,211,153,0.45); margin-bottom: 16px; animation: popCheck 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes popCheck { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* Neumorphism Admin Dashboard */
+    .neu-box { background: var(--card); border-radius: 18px; padding: 14px; border: 1px solid var(--border); box-shadow: 5px 5px 12px var(--neu-shadow), -5px -5px 12px var(--neu-light); margin-bottom: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    .kpi-card { background: var(--surface); border-radius: 16px; padding: 12px; box-shadow: 4px 4px 10px var(--neu-shadow), -4px -4px 10px var(--neu-light); }
+    .kpi-val { font-size: 1.15rem; font-weight: 900; color: var(--sage-dark); margin-top: 4px; }
+    label { font-size: 0.8rem; color: var(--muted); font-weight: 700; display: block; margin-top: 6px; }
+    input, textarea, select { width: 100%; padding: 11px 13px; margin: 5px 0 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--ink); font-size: 0.9rem; box-shadow: inset 2px 2px 5px var(--neu-shadow), inset -2px -2px 5px var(--neu-light); }
+    .consent-row { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 12px; font-size: 0.76rem; color: var(--muted); }
+    .consent-row input { width: auto; margin-top: 3px; box-shadow: none; }
+    .qr-box { text-align: center; background: #fff; color: #000; padding: 14px; border-radius: 14px; margin: 10px 0; border: 1px solid var(--border); }
+    .badge { padding: 3px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-verified { background: #d1fae5; color: #065f46; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+    footer { text-align: center; padding: 24px 16px; border-top: 1px solid var(--border); margin-top: 32px; font-size: 0.78rem; color: var(--muted); }
+    footer a { color: var(--sage-dark); font-weight: 700; text-decoration: none; margin: 0 6px; cursor: pointer; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div id="preloader">
+  <svg class="loader-flame" viewBox="0 0 64 64" fill="none">
+    <path d="M32 9C32 9 43 21 43 31C43 37 38 42 32 42C26 42 21 37 21 31C21 21 32 9 32 9Z" fill="#f5d08a"/>
+    <path d="M32 16C32 16 38 23 38 29C38 32 35 35 32 35C29 35 26 32 26 29C26 23 32 16 32 16Z" fill="#fff8e7"/>
+    <path d="M13 43C20 47 44 47 51 43C47 52 39 56 32 56C25 56 17 52 13 43Z" fill="#e5b869"/>
+  </svg>
+  <p style="color:#e5b869; letter-spacing:3px; font-size:0.85rem; margin-top:10px; font-weight:800;">DHAROHAR CLASSIC</p>
+</div>
+<div id="accessOverlay" class="access-overlay">
+  <div class="check-ring">&#10003;</div>
+  <h2 style="font-size:1.5rem; font-weight:900; letter-spacing:0.5px;">Access Granted.</h2>
+  <p style="color:#9ca3af; font-size:0.85rem; margin-top:6px;">Zero-Trust Session Verified &bull; Dharohar Shield Active</p>
+</div>
+<header>
+  <div class="brand-wrap" onclick="handleSecretLogoTap()" title="Dharohar Classic">
+    <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" rx="16" fill="#1f2922"/>
+      <path d="M32 9C32 9 43 21 43 31C43 37 38 42 32 42C26 42 21 37 21 31C21 21 32 9 32 9Z" fill="#f5d08a"/>
+      <path d="M13 43C20 47 44 47 51 43C47 52 39 56 32 56C25 56 17 52 13 43Z" fill="#e5b869"/>
+    </svg>
+    <div class="brand-title">DHAROHAR CLASSIC</div>
+  </div>
+  <span id="mcbIndicator" class="mcb-pill">MCB: NORMAL</span>
+</header>
+<div id="searchDrawer" class="search-drawer">
+  <input type="text" id="instantSearchInput" class="neu-input" placeholder="Search authentic collections instantly..." oninput="filterProductsInstant()" />
+</div>
+<!-- END PART 3 -->
+<nav class="pill-dock" id="pillDock">
+  <button class="dock-item active" onclick="switchTab('store', this)"><span>&#127968;</span><span class="label">Store</span></button>
+  <button class="dock-item" onclick="toggleSearchBar(this)"><span>&#128269;</span><span class="label">Search</span></button>
+  <button class="dock-item" onclick="switchTab('vip', this)"><span>&#128081;</span><span class="label">VIP Pass</span></button>
+  <button class="dock-item" onclick="openMyOrders(this)"><span>&#128230;</span><span class="label">Orders</span></button>
+  <button class="dock-item" onclick="switchTab('profile', this)"><span>&#128100;</span><span class="label">Profile</span></button>
+</nav>
+
+<main id="tab-store" class="container">
+  <div class="hero">
+    <h1>Timeless Heritage, Delivered With Trust</h1>
+    <p>Browse authentic collections freely. Verify via OTP only when you are ready to book your order.</p>
+    <div class="trust-pills">
+      <span class="pill">DPDP Act 2023 Protected</span>
+      <span class="pill">Free Standard Delivery</span>
+      <span class="pill">Zero-Trust UPI Gateway</span>
+    </div>
+  </div>
+  <div class="sec-title"><span>Authentic Collection</span><span id="itemCountBadge" style="font-size:0.78rem; color:var(--muted);">Loading...</span></div>
+  <div id="productGrid" class="grid">Loading authentic items...</div>
+  <div id="siteAdSlot" class="neu-box" style="margin-top:24px; text-align:center; border-style:dashed;">
+    <span style="font-size:0.68rem; color:var(--sage-dark); font-weight:800; letter-spacing:1px;">SPONSORED PARTNER</span>
+    <h4 id="adTitleText" style="margin:5px 0; color:var(--ink);">Dharohar Royal Showcase &mdash; Special Event &amp; Temple Supplies</h4>
+    <a id="adTargetLink" href="#" target="_blank" style="color:var(--sage-dark); font-size:0.8rem; font-weight:800; text-decoration:none;">Explore Partner Offer &rarr;</a>
+  </div>
+</main>
+
+<section id="tab-vip" class="container hidden">
+  <div class="sec-title"><span>Royal VIP Club (Free Express Delivery + Ad-Free)</span></div>
+  <div class="grid">
+    <div class="neu-box" style="text-align:center;">
+      <span class="pill">30 DAYS PASS</span>
+      <h3 style="margin-top:10px;">Silver Heritage</h3>
+      <div class="price">Rs. 151</div>
+      <p style="font-size:0.82rem; color:var(--muted);">100% Free Express Delivery on all orders + Ad-Free browsing for 30 days.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Silver (151)', 151)">Activate Silver</button>
+    </div>
+    <div class="neu-box" style="text-align:center; border-color:var(--sage);">
+      <span class="pill">90 DAYS &bull; POPULAR</span>
+      <h3 style="margin-top:10px;">Gold Royal</h3>
+      <div class="price">Rs. 251</div>
+      <p style="font-size:0.82rem; color:var(--muted);">3 Months Free Express Delivery + Ad-Free + Early Flash-Sale Access.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Gold (251)', 251)">Activate Gold</button>
+    </div>
+    <div class="neu-box" style="text-align:center;">
+      <span class="pill">365 DAYS &bull; BEST VALUE</span>
+      <h3 style="margin-top:10px;">Platinum Maharaja</h3>
+      <div class="price">Rs. 501</div>
+      <p style="font-size:0.82rem; color:var(--muted);">Full 1 Year Free Express Delivery + Ad-Free + Priority Dispatch.</p>
+      <button class="btn btn-primary" onclick="openVipModal('Platinum (501)', 501)">Activate Platinum</button>
+    </div>
+  </div>
+</section>
+
+<section id="tab-profile" class="container hidden">
+  <div class="sec-title"><span>Account &amp; Help Center</span></div>
+  <div class="neu-box">
+    <div id="profUserEmail" style="font-weight:900; font-size:1rem;">Guest Visitor</div>
+    <div id="profVipStatus" style="font-size:0.8rem; color:var(--sage-dark); margin-top:4px;">Browsing freely &bull; Optional OTP Login</div>
+    <button id="profAuthBtn" class="btn btn-primary" onclick="openAuthModal()">Login / Verify OTP</button>
+    <button class="btn btn-outline" onclick="openMyOrders()">View My Personal Orders</button>
+    <button class="btn btn-outline" onclick="openPrivacyModal()">Privacy Policy &amp; DPDP Act 2023</button>
+  </div>
+  <div class="neu-box">
+    <h4 style="margin-bottom:8px;">Frequently Asked Questions (FAQ)</h4>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;"><strong>Q: Is Standard Delivery really free?</strong><br/>Yes, Standard Delivery (4-7 days) is 100% Free on every order.</p>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;"><strong>Q: How fast does UPI payment verify?</strong><br/>Enter your 12-digit UTR after scanning QR; verification completes within 15-30 minutes.</p>
+    <p style="font-size:0.82rem; color:var(--muted);"><strong>Q: Are my orders private?</strong><br/>Yes, protected by strict Row-Level Security. Nobody can view your orders via URL changes.</p>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Dharohar Classic. All Rights Reserved.</p>
+  <p style="margin-top:6px;">
+    <a onclick="openPrivacyModal()">Privacy Policy (DPDP Act 2023)</a> |
+    <a onclick="openPrivacyModal()">Terms &amp; Refund Policy</a>
+  </p>
+</footer>
+<!-- END PART 4A -->
