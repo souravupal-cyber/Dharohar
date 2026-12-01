@@ -25,9 +25,8 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--ink); overflow-x: hidden; padding-bottom: 96px; }
-    #preloader { position: fixed; inset: 0; background: #05070b; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: hideLoader 0.45s ease 0.75s forwards; }
-    @keyframes hideLoader { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-    .loader-flame { width: 64px; height: 64px; animation: pulseGlow 0.9s infinite alternate; }
+        #preloader { position: fixed; inset: 0; background: #05070b; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: sageMorph 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes sageMorph { 0% { background: #05070b; opacity: 1; } 55% { background: #4a6348; opacity: 1; } 85% { background: #E5E8CE; opacity: 0.95; } 100% { background: #E5E8CE; opacity: 0; visibility: hidden; pointer-events: none; } }
     @keyframes pulseGlow { from { transform: scale(0.95); filter: drop-shadow(0 0 8px #e5b869); } to { transform: scale(1.08); filter: drop-shadow(0 0 22px #ffe09e); } }
     header { position: sticky; top: 0; z-index: 40; background: rgba(229, 232, 206, 0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
     .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
@@ -612,4 +611,86 @@
     box.innerHTML = data.map(o => `<div class="neu-box"><div><strong>Order #${o.id.slice(0,8)}</strong> &mdash; Qty: ${o.quantity} (${o.delivery_speed})</div><div>Total: <strong>Rs. ${o.total_amount}</strong> | Payment: <span class="badge ${o.payment_status==='verified'?'badge-verified':'badge-pending'}">${o.payment_status}</span></div><div style="font-size:0.78rem; color:var(--muted);">Status: ${o.order_status}</div></div>`).join('');
   }
   // END FIX-B1
-  
+    async function openAdminPanel() {
+    document.getElementById('adminModal').classList.add('active');
+    const { data: lockStatus } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: false });
+    const banner = document.getElementById('adminLockBanner');
+    if (lockStatus && !lockStatus.allowed) { banner.textContent = lockStatus.reason; banner.classList.remove('hidden'); document.getElementById('admLoginBtn').disabled = true; }
+    else { banner.classList.add('hidden'); document.getElementById('admLoginBtn').disabled = false; }
+  }
+  async function adminPasswordLogin() {
+    const email = document.getElementById('admEmail').value.trim().toLowerCase(), password = document.getElementById('admPass').value;
+    if (!email || !password) return alert("Enter Admin Gmail and Password.");
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      const { data: failRes } = await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: true });
+      if (failRes?.trigger_alert) { await sb.functions.invoke('security-mailer', { body: { action: 'admin_lockout_alert' } }); openAdminPanel(); return alert("5 Failed Attempts! Vault locked for 3 hours."); }
+      return alert("Wrong Password! Remaining attempts: " + (failRes?.remaining_attempts ?? 0));
+    }
+    currentUser = data.user; updateProfileUI(); document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('mfaGateBox').classList.remove('hidden'); setupOrPromptMFA();
+  }
+  function openRecoveryMode() { document.getElementById('adminLoginGate').classList.add('hidden'); document.getElementById('adminRecoveryGate').classList.remove('hidden'); }
+  function backToAdminLogin() { document.getElementById('adminRecoveryGate').classList.add('hidden'); document.getElementById('adminLoginGate').classList.remove('hidden'); }
+  async function triggerDualRecoveryOTP() {
+    const email1 = document.getElementById('recEmail1').value, email2 = document.getElementById('recEmail2').value;
+    if (email1 === email2) return alert("Select 2 different Gmail accounts.");
+    const { data, error } = await sb.functions.invoke('security-mailer', { body: { action: 'send_dual_recovery_otp', email1, email2 } });
+    if (error || data?.error) return alert("Error: " + (data?.error || error.message));
+    document.getElementById('dualOtpInputs').classList.remove('hidden'); alert("Separate OTPs sent to both Gmail accounts.");
+  }
+  async function verifyDualRecovery() {
+    const { error } = await sb.rpc('verify_dual_recovery_otp', { p_email_1: document.getElementById('recEmail1').value, p_email_2: document.getElementById('recEmail2').value, p_otp_1: document.getElementById('recOtp1').value.trim(), p_otp_2: document.getElementById('recOtp2').value.trim() });
+    if (error) return alert(error.message);
+    alert("2-of-3 Recovery Verified!"); backToAdminLogin(); openAdminPanel();
+  }
+  async function setupOrPromptMFA() {
+    const { data: factors } = await sb.auth.mfa.listFactors();
+    const totp = (factors && factors.totp && factors.totp.length !== 0) ? factors.totp.at(0) : null;
+    if (!totp) {
+      const { data: enrolled, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Dharohar Classic Admin' });
+      if (!error) { pendingFactorId = enrolled.id; document.getElementById('mfaEnrollArea').classList.remove('hidden'); document.getElementById('mfaQrImg').src = enrolled.totp.qr_code; }
+    } else pendingFactorId = totp.id;
+  }
+  async function verifyAdmin2FA() {
+    const code = document.getElementById('mfaTotpInput').value.trim();
+    if (code.length !== 6) return alert("Enter 6-digit Authenticator code");
+    const { data: challenge, error: chErr } = await sb.auth.mfa.challenge({ factorId: pendingFactorId });
+    if (chErr) return alert(chErr.message);
+    const { error: verErr } = await sb.auth.mfa.verify({ factorId: pendingFactorId, challengeId: challenge.id, code });
+    if (verErr) { await sb.rpc('check_admin_rate_limit', { p_is_failed_attempt: true }); return alert("Invalid 2FA Code"); }
+    document.getElementById('mfaGateBox').classList.add('hidden'); document.getElementById('adminControls').classList.remove('hidden'); showAccessGranted(); loadAdminVips(); loadAdminOrders();
+  }
+  async function adminAddProduct() {
+    const name = document.getElementById('newProdName').value.trim(), price = parseFloat(document.getElementById('newProdPrice').value), stock = parseInt(document.getElementById('newProdStock').value), image_url = document.getElementById('newProdImg').value.trim();
+    if (!name || isNaN(price) || isNaN(stock)) return alert("Fill all product details correctly");
+    const { error } = await sb.from('products').insert([{ name, price, stock, image_url }]);
+    if (error) return alert("Error: " + error.message); alert("Product Published Live!"); loadProducts();
+  }
+  async function adminUpdateAd() {
+    const title = document.getElementById('admAdTitle').value.trim(), link = document.getElementById('admAdLink').value.trim();
+    if (!title) return alert("Enter Ad headline");
+    const { error } = await sb.from('site_ads').update({ banner_title: title, target_link: link || '#' }).eq('id', 1);
+    if (error) return alert(error.message); alert("Ad Banner Updated!"); loadAdBanner();
+  }
+  async function loadAdminVips() {
+    const { data } = await sb.from('vip_memberships').select('*').order('created_at', { ascending: false });
+    const box = document.getElementById('adminVipList');
+    document.getElementById('kpiVip').textContent = (data || []).filter(v => v.status === 'active').length;
+    if (!data || !data.length) { box.innerHTML = "<p style='font-size:0.8rem;'>No VIP requests yet.</p>"; return; }
+    box.innerHTML = data.map(v => { const days = Math.min(501, v.amount_paid) === 501 ? 365 : (Math.min(251, v.amount_paid) === 251 ? 90 : 30); return `<div class="neu-box"><div><strong>${escapeHTML(v.user_email)}</strong> &mdash; ${escapeHTML(v.plan_name)}</div><div>UTR: <strong>${escapeHTML(v.utr_number)}</strong> | <span class="badge ${v.status==='active'?'badge-verified':'badge-pending'}">${v.status}</span></div><div style="margin-top:6px; display:flex; gap:8px;"><button class="btn btn-primary" style="padding:5px; font-size:0.78rem;" onclick="approveVip('${v.id}', ${days}, 'active')">Approve (${days}d)</button><button class="btn btn-outline" style="padding:5px; font-size:0.78rem;" onclick="approveVip('${v.id}', 0, 'rejected')">Reject</button></div></div>`; }).join('');
+  }
+  async function approveVip(id, days, status) { const { error } = await sb.rpc('admin_approve_vip', { p_vip_id: id, p_days: days, p_status: status }); if (error) return alert(error.message); loadAdminVips(); }
+  async function loadAdminOrders() {
+    const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+    const box = document.getElementById('adminOrdersList');
+    if (error || !data.length) { box.innerHTML = "<p>No orders found.</p>"; return; }
+    document.getElementById('kpiOrd').textContent = data.length;
+    document.getElementById('kpiRev').textContent = "Rs. " + data.filter(o => o.payment_status === 'verified').reduce((s, o) => s + Number(o.total_amount || 0), 0);
+    box.innerHTML = data.map(o => `<div class="neu-box"><div><strong>${escapeHTML(o.customer_name)}</strong> (${escapeHTML(o.customer_phone)})</div><div style="font-size:0.78rem; color:var(--muted);">${escapeHTML(o.shipping_address)}</div><div style="margin:5px 0;">Qty: ${o.quantity} | Total: <strong>Rs. ${o.total_amount}</strong> | UTR: <strong>${escapeHTML(o.utr_number || 'COD')}</strong></div><div>Status: <span class="badge ${o.payment_status==='verified'?'badge-verified':'badge-pending'}">${o.payment_status}</span></div><div style="margin-top:8px; display:flex; gap:8px;"><button class="btn btn-primary" style="padding:6px; font-size:0.8rem;" onclick="verifyOrderPayment('${o.id}', 'verified', 'confirmed')">Approve &amp; Confirm</button><button class="btn btn-outline" style="padding:6px; font-size:0.8rem;" onclick="verifyOrderPayment('${o.id}', 'rejected', 'cancelled')">Reject Fake</button></div></div>`).join('');
+  }
+  async function verifyOrderPayment(orderId, payStatus, ordStatus) { const { error } = await sb.rpc('admin_verify_payment', { p_order_id: orderId, p_new_payment_status: payStatus, p_new_order_status: ordStatus }); if (error) return alert(error.message); loadAdminOrders(); }
+  initApp();
+</script>
+</body>
+</html>
+
