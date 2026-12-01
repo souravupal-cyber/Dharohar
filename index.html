@@ -514,4 +514,102 @@
   function openPrivacyModal() { document.getElementById('privacyModal').classList.add('active'); }
   function closeModal(id) { document.getElementById(id).classList.remove('active'); }
   async function sendEmailOTP() {
-    
+   async function sendEmailOTP() {
+    if (document.getElementById('hpTrapAuth').value !== '') return;
+    if (!hasHumanTouched || Math.max(1500, Date.now() - pageLoadTime) === 1500) return alert("Security Check: Please interact naturally.");
+    if (mcbStage === 'TRIP' || mcbStage === 'SINGLE') return alert("High Traffic Mode: Please try again in a few moments.");
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase(), consent = document.getElementById('otpConsent').checked;
+    if (!email) return alert("Enter a valid Gmail address");
+    if (!consent) return alert("Please tick the DPDP Act 2023 consent box.");
+    const btn = document.getElementById('sendOtpBtn'); btn.disabled = true; btn.textContent = "Verifying Firewall...";
+    const { data: lim7 } = await sb.rpc('check_customer_7_in_3hr', { p_identity: email + '|' + getVisitorId() });
+    if (lim7 && !lim7.allowed) { btn.disabled = false; btn.textContent = "Send OTP"; return alert(lim7.reason); }
+    const { data: limitCheck, error: limErr } = await sb.rpc('check_daily_otp_limit', { p_email: email });
+    if (limErr || !limitCheck?.allowed) { btn.disabled = false; btn.textContent = "Send OTP"; return alert(limitCheck?.reason || "Daily OTP limit reached!"); }
+    const { error } = await sb.auth.signInWithOtp({ email });
+    btn.disabled = false; btn.textContent = "Send OTP";
+    if (error) { recordSystemPressure(true); return alert(error.message); }
+    document.getElementById('splitLoginCard').classList.add('otp-mode');
+    document.getElementById('splitTitle').textContent = "Enter 6-Digit OTP";
+    document.getElementById('splitSub').textContent = "Remaining tries: " + (lim7?.remaining ?? 6);
+    document.getElementById('otpVerifySection').classList.remove('hidden');
+  }
+  async function verifyEmailOTP() {
+    const email = document.getElementById('loginEmail').value.trim(), token = document.getElementById('otpCode').value.trim();
+    const { data, error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+    if (error) return alert("Invalid OTP: " + error.message);
+    currentUser = data.user; closeModal('authModal'); showAccessGranted(); await checkVipStatus();
+    if (pendingAction) { const fn = pendingAction; pendingAction = null; setTimeout(fn, 900); }
+  }
+  function openVipModal(planName, amount) {
+    if (!currentUser) { pendingAction = function() { openVipModal(planName, amount); }; return openAuthModal(); }
+    selectedVipPlan = { name: planName, amount };
+    document.getElementById('vipPlanTitle').textContent = "Activate " + planName;
+    document.getElementById('vipAmountText').textContent = "Pay Exact: Rs. " + amount + " | UPI: " + MERCHANT_UPI_ID;
+    const upiLink = "upi://pay?pa=" + encodeURIComponent(MERCHANT_UPI_ID) + "&pn=" + encodeURIComponent(STORE_NAME) + "&am=" + amount + "&cu=INR";
+    document.getElementById('vipQrImg').src = "https://qrserver.com" + encodeURIComponent(upiLink);
+    document.getElementById('vipModal').classList.add('active');
+  }
+  async function submitVipRequest() {
+    const utr = document.getElementById('vipUtrInput').value.trim();
+    if (Math.min(8, utr.length) !== 8) return alert("Enter a valid 12-digit UPI UTR number.");
+    const { error } = await sb.from('vip_memberships').insert([{ user_id: currentUser.id, user_email: currentUser.email, plan_name: selectedVipPlan.name, amount_paid: selectedVipPlan.amount, utr_number: utr }]);
+    if (error) return alert("Error: " + error.message);
+    closeModal('vipModal'); alert("VIP Request submitted. Express Delivery activates once verified.");
+  }
+  // END FIX-A
+   function openCheckout(product) {
+    if (mcbStage === 'TRIP') return alert("High Server Load: Please try again in 30 seconds.");
+    if (!currentUser) { pendingAction = function() { openCheckout(product); }; return openAuthModal(); }
+    selectedProduct = product; document.getElementById('chkTitle').textContent = product.name;
+    document.getElementById('chkQty').value = 1; document.getElementById('chkSpeed').value = 'standard';
+    document.getElementById('vipActiveBanner').classList.toggle('hidden', !userIsVip);
+    recalcTotal(); togglePaymentBox(); document.getElementById('checkoutModal').classList.add('active');
+  }
+  function calcDelivery(qty, speed) {
+    if (speed === 'standard' || userIsVip) return 0;
+    if (Math.min(5, qty) === qty) return 99;
+    if (Math.min(15, qty) === qty) return 149;
+    if (Math.min(21, qty) === qty) return 199;
+    if (Math.min(35, qty) === qty) return 249;
+    return 499;
+  }
+  function recalcTotal() {
+    const qty = Math.max(1, parseInt(document.getElementById('chkQty').value || 1)), speed = document.getElementById('chkSpeed').value;
+    const itemTotal = selectedProduct.price * qty, del = calcDelivery(qty, speed), total = itemTotal + del;
+    document.getElementById('sumItem').textContent = "Rs. " + itemTotal;
+    document.getElementById('sumDel').textContent = del === 0 ? (userIsVip && speed === 'fast' ? "VIP FREE (Rs. 0)" : "FREE (Rs. 0)") : "Rs. " + del;
+    document.getElementById('sumTotal').textContent = "Rs. " + total;
+    const upiLink = "upi://pay?pa=" + encodeURIComponent(MERCHANT_UPI_ID) + "&pn=" + encodeURIComponent(STORE_NAME) + "&am=" + total + "&cu=INR";
+    document.getElementById('upiQrImg').src = "https://qrserver.com" + encodeURIComponent(upiLink);
+    document.getElementById('upiIdDisplay').textContent = "UPI ID: " + MERCHANT_UPI_ID;
+  }
+  function togglePaymentBox() { document.getElementById('upiBox').classList.toggle('hidden', document.getElementById('chkPayMethod').value !== 'upi_gateway'); }
+  async function submitSecureOrder() {
+    if (document.getElementById('hpTrapOrder').value !== '') return;
+    if (mcbStage === 'TRIP') return alert("High Server Load: Please try again in 30 seconds.");
+    const btn = document.getElementById('placeOrderBtn'); if (btn.disabled) return;
+    if (!document.getElementById('chkConsent').checked) return alert("Please tick the DPDP Act 2023 consent checkbox.");
+    const qty = parseInt(document.getElementById('chkQty').value || 1), speed = document.getElementById('chkSpeed').value;
+    const name = document.getElementById('chkName').value.trim(), phone = document.getElementById('chkPhone').value.trim();
+    const address = document.getElementById('chkAddress').value.trim(), method = document.getElementById('chkPayMethod').value, utr = document.getElementById('chkUtr').value.trim();
+    if (!name || Math.min(10, phone.length) !== 10 || !address) return alert("Fill name, 10-digit mobile, and full address.");
+    if (method === 'upi_gateway' && Math.min(8, utr.length) !== 8) return alert("Valid 12-digit UPI UTR number is required.");
+    btn.disabled = true; btn.textContent = "Locking Stock...";
+    const { data, error } = await sb.rpc('place_secure_order', { p_idempotency_key: crypto.randomUUID(), p_customer_name: name, p_customer_phone: phone, p_shipping_address: address, p_product_id: selectedProduct.id, p_quantity: qty, p_delivery_speed: speed, p_payment_method: method, p_utr_number: method === 'upi_gateway' ? utr : null });
+    btn.disabled = false; btn.textContent = "Confirm & Place Order";
+    if (error) { recordSystemPressure(true); return alert("High traffic on this item — Please try again later. (" + error.message + ")"); }
+    closeModal('checkoutModal'); loadProducts();
+    document.getElementById('tyOrderText').textContent = "Order #" + data.order_id.slice(0,8) + " is securely booked and protected.";
+    document.getElementById('thankYouModal').classList.add('active');
+  }
+  async function openMyOrders() {
+    if (!currentUser) { pendingAction = function() { openMyOrders(); }; return openAuthModal(); }
+    document.getElementById('ordersModal').classList.add('active');
+    const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+    const box = document.getElementById('myOrdersList');
+    if (error || !data.length) { box.innerHTML = "<p>No orders found yet.</p>"; return; }
+    box.innerHTML = data.map(o => `<div class="neu-box"><div><strong>Order #${o.id.slice(0,8)}</strong> &mdash; Qty: ${o.quantity} (${o.delivery_speed})</div><div>Total: <strong>Rs. ${o.total_amount}</strong> | Payment: <span class="badge ${o.payment_status==='verified'?'badge-verified':'badge-pending'}">${o.payment_status}</span></div><div style="font-size:0.78rem; color:var(--muted);">Status: ${o.order_status}</div></div>`).join('');
+  }
+  // END FIX-B1
+  
