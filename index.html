@@ -403,9 +403,9 @@
 </div>
 <!-- END PART 4B -->
 <script>
-  const SUPABASE_URL = "https://supabase.co";
-  const SUPABASE_ANON_KEY = "YAHAN_APNA_PUBLISHABLE_KEY_PASTE_KAREIN";
-  const MERCHANT_UPI_ID = "YAHAN_APNI_UPI_ID_LIKHEIN@oksbi";
+  const SUPABASE_URL = "https://sotctetufunffzdmnpco.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_zI4koSviMmda7l1tCnWILQ_GEDZo0N5";
+  const MERCHANT_UPI_ID = "paulpradip0381@ybl";
   const STORE_NAME = "Dharohar Classic";
   let sb = null, currentUser = null, userIsVip = false, selectedProduct = null, selectedVipPlan = null, pendingFactorId = null, pendingAction = null;
   let allProductsCache = [], mcbStage = "NORMAL", errorCount10s = 0, logoTapCount = 0, logoTapTimer = null, pageLoadTime = Date.now(), hasHumanTouched = false;
@@ -461,3 +461,57 @@
     setTimeout(() => ov.classList.remove('show'), 1150);
   }
   // END PART 4C-1
+  async function initApp() {
+    if (!window.supabase) { setTimeout(initApp, 150); return; }
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const cached = localStorage.getItem('dh_prod_cache');
+    if (cached) { try { allProductsCache = JSON.parse(cached); renderProducts(allProductsCache); } catch {} }
+    const { data: { session } } = await sb.auth.getSession();
+    currentUser = session?.user || null; updateProfileUI();
+    await checkVipStatus(); loadAdBanner(); loadProducts();
+  }
+  function updateProfileUI() {
+    const emailEl = document.getElementById('profUserEmail'), badgeEl = document.getElementById('profVipStatus'), authBtn = document.getElementById('profAuthBtn');
+    if (currentUser) {
+      emailEl.textContent = currentUser.email;
+      badgeEl.textContent = userIsVip ? "Royal VIP Member Active (Ad-Free + Express Free)" : "Verified Customer Account";
+      authBtn.textContent = "Logout Account";
+      authBtn.onclick = async () => { await sb.auth.signOut(); location.reload(); };
+    }
+  }
+  async function checkVipStatus() {
+    if (!currentUser) return;
+    const { data } = await sb.rpc('is_active_vip', { p_user_id: currentUser.id });
+    userIsVip = Boolean(data); updateProfileUI();
+    if (userIsVip) document.getElementById('siteAdSlot').classList.add('hidden');
+  }
+  async function loadAdBanner() {
+    if (userIsVip || mcbStage === 'TRIP' || mcbStage === 'SINGLE') return;
+    const { data } = await sb.from('site_ads').select('*').eq('id', 1).single();
+    if (data && data.is_active) { document.getElementById('adTitleText').textContent = data.banner_title; document.getElementById('adTargetLink').href = data.target_link || '#'; }
+    else document.getElementById('siteAdSlot').classList.add('hidden');
+  }
+  async function loadProducts() {
+    if (mcbStage === 'TRIP') return;
+    const { data, error } = await sb.from('products').select('*').eq('is_active', true).order('created_at', { ascending: false });
+    if (error) { recordSystemPressure(true); return; }
+    allProductsCache = data || [];
+    localStorage.setItem('dh_prod_cache', JSON.stringify(allProductsCache));
+    renderProducts(allProductsCache);
+  }
+  function renderProducts(list) {
+    const grid = document.getElementById('productGrid'), badge = document.getElementById('itemCountBadge');
+    badge.textContent = list.length + ' items';
+    if (!list.length) { grid.innerHTML = "<p>No products live yet.</p>"; return; }
+    const fallbackImg = "data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23dce0c3'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%235b7558' font-family='sans-serif' font-weight='bold'%3EDharohar Classic%3C/text%3E%3C/svg%3E";
+    grid.innerHTML = list.map(p => `<div class="card"><img src="${escapeHTML(p.image_url || fallbackImg)}" alt="${escapeHTML(p.name)}" /><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price">Rs. ${p.price}</div><div class="stock ${p.stock > 0 ? '' : 'out'}">${p.stock > 0 ? 'In Stock: ' + p.stock + ' sets' : 'Out of Stock'}</div><button class="btn btn-primary" ${p.stock <= 0 ? 'disabled' : ''} onclick='openCheckout(${JSON.stringify(p)})'>${p.stock > 0 ? 'Buy Now' : 'Sold Out'}</button></div></div>`).join('');
+  }
+  function filterProductsInstant() {
+    const q = document.getElementById('instantSearchInput').value.trim().toLowerCase();
+    renderProducts(allProductsCache.filter(p => p.name.toLowerCase().includes(q)));
+  }
+  function openAuthModal() { document.getElementById('splitLoginCard').classList.remove('otp-mode'); document.getElementById('authModal').classList.add('active'); }
+  function openPrivacyModal() { document.getElementById('privacyModal').classList.add('active'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+  async function sendEmailOTP() {
+    
