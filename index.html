@@ -214,3 +214,250 @@
   </p>
 </footer>
 <!-- END PART 4A -->
+<div id="authModal" class="modal">
+  <div id="splitLoginCard" class="modal-box split-card">
+    <div class="split-banner">
+      <h3 id="splitTitle" style="font-size:1.3rem; font-weight:900;">Welcome Back</h3>
+      <p id="splitSub" style="font-size:0.82rem; opacity:0.9; margin-top:4px;">Verify via Gmail OTP (7 attempts / 3-hr firewall)</p>
+    </div>
+    <div class="split-body">
+      <input type="text" id="hpTrapAuth" class="hp-field" tabindex="-1" autocomplete="off" />
+      <label>Gmail Address</label>
+      <input type="email" id="loginEmail" placeholder="name@gmail.com" />
+      <div class="consent-row">
+        <input type="checkbox" id="otpConsent" />
+        <span>I consent under Indian DPDP Act 2023 to use my email for OTP &amp; order updates.</span>
+      </div>
+      <button id="sendOtpBtn" class="btn btn-primary" onclick="sendEmailOTP()">Send OTP</button>
+      <div id="otpVerifySection" class="hidden" style="margin-top:12px;">
+        <label>Enter 6-Digit OTP</label>
+        <input type="text" id="otpCode" maxlength="6" placeholder="123456" />
+        <button id="verifyOtpBtn" class="btn btn-primary" onclick="verifyEmailOTP()">Verify &amp; Unlock</button>
+      </div>
+      <button class="btn btn-outline" onclick="closeModal('authModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="checkoutModal" class="modal">
+  <div class="modal-box">
+    <h3 id="chkTitle" style="margin-bottom:8px;">Order Checkout</h3>
+    <div id="vipActiveBanner" class="hidden" style="background:#d1fae5; color:#065f46; padding:8px 12px; border-radius:10px; font-size:0.8rem; font-weight:700; margin-bottom:8px;">
+      Royal VIP Active: Express Delivery is 100% FREE (Rs. 0).
+    </div>
+    <input type="text" id="hpTrapOrder" class="hp-field" tabindex="-1" autocomplete="off" />
+    <label>Quantity (Sets)</label>
+    <input type="number" id="chkQty" value="1" min="1" max="100" oninput="recalcTotal()" />
+    <label>Delivery Speed</label>
+    <select id="chkSpeed" onchange="recalcTotal()">
+      <option value="standard">Standard Delivery (4-7 Days) &mdash; FREE (Rs. 0)</option>
+      <option value="fast">Express Fast Delivery (1-2 Days) &mdash; Dynamic / VIP Free</option>
+    </select>
+    <label>Full Name</label>
+    <input type="text" id="chkName" placeholder="Enter your full name" />
+    <label>Mobile Number (10 Digits)</label>
+    <input type="tel" id="chkPhone" maxlength="10" placeholder="9876543210" />
+    <label>Complete Shipping Address with Pincode</label>
+    <textarea id="chkAddress" rows="2" placeholder="House no, Street, City, State, Pincode"></textarea>
+    <label>Payment Method</label>
+    <select id="chkPayMethod" onchange="togglePaymentBox()">
+      <option value="upi_gateway">Dharohar Direct UPI Gateway (Instant QR)</option>
+      <option value="cod">Cash on Delivery (Call Verification Required)</option>
+    </select>
+    <div class="neu-box">
+      <div style="display:flex; justify-content:space-between; margin:4px 0;"><span>Item Total:</span><span id="sumItem">Rs. 0</span></div>
+      <div style="display:flex; justify-content:space-between; margin:4px 0;"><span>Delivery Charge:</span><span id="sumDel">Rs. 0</span></div>
+      <hr style="border-color:var(--border); margin:6px 0;" />
+      <div style="display:flex; justify-content:space-between; font-weight:900; color:var(--sage-dark); font-size:1.05rem;"><span>Total Payable:</span><span id="sumTotal">Rs. 0</span></div>
+    </div>
+    <div id="upiBox">
+      <div class="qr-box">
+        <p style="font-weight:800; font-size:0.86rem; margin-bottom:6px;">Scan &amp; Pay Exact Amount via Any UPI App</p>
+        <img id="upiQrImg" src="" alt="UPI QR" style="width:160px; height:160px;" />
+        <p id="upiIdDisplay" style="font-size:0.78rem; font-weight:800; margin-top:4px;"></p>
+      </div>
+      <label>12-Digit UPI UTR / Transaction ID (Required)</label>
+      <input type="text" id="chkUtr" maxlength="20" placeholder="Example: 432198765432" />
+    </div>
+    <div class="consent-row">
+      <input type="checkbox" id="chkConsent" />
+      <span>I agree to share my delivery details solely for order fulfillment under DPDP Act 2023.</span>
+    </div>
+    <button id="placeOrderBtn" class="btn btn-primary" onclick="submitSecureOrder()">Confirm &amp; Place Order</button>
+    <button class="btn btn-outline" onclick="closeModal('checkoutModal')">Cancel</button>
+  </div>
+</div>
+
+<div id="thankYouModal" class="modal">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:2.6rem; color:var(--green);">&#10004;</div>
+    <h3 style="margin:6px 0;">Order Confirmed!</h3>
+    <p id="tyOrderText" style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">Your order has been securely locked.</p>
+    <button class="btn btn-primary" onclick="closeModal('thankYouModal'); openMyOrders();">Track My Order</button>
+  </div>
+</div>
+
+<div id="vipModal" class="modal">
+  <div class="modal-box">
+    <h3 id="vipPlanTitle" style="margin-bottom:8px;">Activate VIP Pass</h3>
+    <div class="qr-box">
+      <p style="font-weight:800; font-size:0.86rem; margin-bottom:6px;">Scan &amp; Pay Membership Amount</p>
+      <img id="vipQrImg" src="" alt="VIP QR" style="width:160px; height:160px;" />
+      <p id="vipAmountText" style="font-weight:800; margin-top:4px;"></p>
+    </div>
+    <label>Enter 12-Digit UPI UTR Number</label>
+    <input type="text" id="vipUtrInput" maxlength="20" placeholder="432198765432" />
+    <button class="btn btn-primary" onclick="submitVipRequest()">Submit VIP Activation</button>
+    <button class="btn btn-outline" onclick="closeModal('vipModal')">Cancel</button>
+  </div>
+</div>
+
+<div id="ordersModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:10px;">My Personal Orders</h3>
+    <div id="myOrdersList">Loading...</div>
+    <button class="btn btn-outline" onclick="closeModal('ordersModal')">Close</button>
+  </div>
+</div>
+
+<div id="privacyModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:8px;">Privacy Policy &amp; DPDP Act 2023</h3>
+    <div class="neu-box" style="font-size:0.8rem; line-height:1.5; color:var(--muted);">
+      <p><strong>1. Data Protection:</strong> Collected strictly for order delivery. Protected by Row-Level Security (RLS) so nobody can view your data via URL changes.</p><br/>
+      <p><strong>2. Grievance Officer:</strong> Contact <strong>souravupal@gmail.com</strong> for data deletion within 48 hours.</p>
+    </div>
+    <button class="btn btn-primary" onclick="closeModal('privacyModal')">I Understand</button>
+  </div>
+</div>
+
+<div id="adminModal" class="modal">
+  <div class="modal-box" style="max-width:600px;">
+    <h3 style="margin-bottom:8px;">Stealth Neumorphism Admin Vault</h3>
+    <div id="adminLockBanner" class="hidden" style="background:#fee2e2; color:#991b1b; padding:10px; border-radius:10px; font-size:0.8rem; font-weight:700; margin-bottom:10px;"></div>
+    <div id="adminLoginGate" class="neu-box">
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">5-Attempt 3-Hr Global + IP/Device Lock Active.</p>
+      <label>Admin Gmail</label>
+      <input type="email" id="admEmail" placeholder="souravupal@gmail.com" />
+      <label>Admin Password</label>
+      <input type="password" id="admPass" placeholder="Enter password" />
+      <button id="admLoginBtn" class="btn btn-primary" onclick="adminPasswordLogin()">Verify Admin Password</button>
+      <button class="btn btn-outline" style="font-size:0.8rem;" onclick="openRecoveryMode()">2-of-3 Gmail Recovery</button>
+    </div>
+    <div id="adminRecoveryGate" class="neu-box hidden">
+      <h4>2-of-3 Dual-Gmail Recovery</h4>
+      <label>First Safe Gmail</label>
+      <select id="recEmail1"><option value="souravupal@gmail.com">souravupal@gmail.com</option><option value="paulpradip42@gmail.com">paulpradip42@gmail.com</option></select>
+      <label>Second Safe Gmail</label>
+      <select id="recEmail2"><option value="paulpradip42@gmail.com">paulpradip42@gmail.com</option><option value="souravupal@gmail.com">souravupal@gmail.com</option></select>
+      <button class="btn btn-primary" onclick="triggerDualRecoveryOTP()">Send 2 Separate OTPs</button>
+      <div id="dualOtpInputs" class="hidden" style="margin-top:10px;">
+        <input type="text" id="recOtp1" maxlength="6" placeholder="OTP 1" />
+        <input type="text" id="recOtp2" maxlength="6" placeholder="OTP 2" />
+        <button class="btn btn-danger" onclick="verifyDualRecovery()">Verify &amp; Unlock</button>
+      </div>
+      <button class="btn btn-outline" onclick="backToAdminLogin()">Back</button>
+    </div>
+    <div id="mfaGateBox" class="neu-box hidden">
+      <p style="font-size:0.82rem; margin-bottom:8px;">Enter 6-digit Google Authenticator code.</p>
+      <div id="mfaEnrollArea" class="hidden qr-box">
+        <p style="font-size:0.78rem; font-weight:800;">Scan in Google Authenticator</p>
+        <img id="mfaQrImg" src="" style="width:150px; height:150px;" />
+      </div>
+      <input type="text" id="mfaTotpInput" maxlength="6" placeholder="6-digit Code" />
+      <button class="btn btn-primary" onclick="verifyAdmin2FA()">Unlock Dashboard</button>
+    </div>
+    <div id="adminControls" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div style="font-size:0.72rem; color:var(--muted);">VERIFIED REVENUE</div><div id="kpiRev" class="kpi-val">Rs. 0</div></div>
+        <div class="kpi-card"><div style="font-size:0.72rem; color:var(--muted);">TOTAL ORDERS</div><div id="kpiOrd" class="kpi-val">0</div></div>
+        <div class="kpi-card"><div style="font-size:0.72rem; color:var(--muted);">ACTIVE VIPs</div><div id="kpiVip" class="kpi-val">0</div></div>
+        <div class="kpi-card"><div style="font-size:0.72rem; color:var(--muted);">MCB MODE CONTROL</div>
+          <select id="mcbManualSelect" style="padding:5px; margin:4px 0 0; font-size:0.75rem;" onchange="setMcbStage(this.value)">
+            <option value="NORMAL">1. Full Open (100%)</option>
+            <option value="HALF">2. Half-Shed (90% Load)</option>
+            <option value="SINGLE">3. 1-System Only</option>
+            <option value="TRIP">4. Emergency Trip</option>
+          </select>
+        </div>
+      </div>
+      <div class="neu-box">
+        <h4>1. Add New Product</h4>
+        <input type="text" id="newProdName" placeholder="Product Name" />
+        <input type="number" id="newProdPrice" placeholder="Price (INR)" />
+        <input type="number" id="newProdStock" placeholder="Stock Quantity" />
+        <input type="text" id="newProdImg" placeholder="Image URL (https://...)" />
+        <button class="btn btn-primary" onclick="adminAddProduct()">Publish Product</button>
+      </div>
+      <div class="neu-box">
+        <h4>2. Update Ad Banner</h4>
+        <input type="text" id="admAdTitle" placeholder="Ad Headline" />
+        <input type="text" id="admAdLink" placeholder="Target Link" />
+        <button class="btn btn-outline" onclick="adminUpdateAd()">Update Ad</button>
+      </div>
+      <div class="neu-box"><h4>3. Approve VIP Passes</h4><div id="adminVipList">Loading...</div></div>
+      <div class="neu-box"><h4>4. Verify Orders &amp; Payments</h4><div id="adminOrdersList">Loading...</div></div>
+    </div>
+    <button class="btn btn-outline" onclick="closeModal('adminModal')">Close Vault</button>
+  </div>
+</div>
+<!-- END PART 4B -->
+<script>
+  const SUPABASE_URL = "https://supabase.co";
+  const SUPABASE_ANON_KEY = "YAHAN_APNA_PUBLISHABLE_KEY_PASTE_KAREIN";
+  const MERCHANT_UPI_ID = "YAHAN_APNI_UPI_ID_LIKHEIN@oksbi";
+  const STORE_NAME = "Dharohar Classic";
+  let sb = null, currentUser = null, userIsVip = false, selectedProduct = null, selectedVipPlan = null, pendingFactorId = null, pendingAction = null;
+  let allProductsCache = [], mcbStage = "NORMAL", errorCount10s = 0, logoTapCount = 0, logoTapTimer = null, pageLoadTime = Date.now(), hasHumanTouched = false;
+
+  ['pointerdown','keydown','touchstart','scroll'].forEach(ev => window.addEventListener(ev, () => { hasHumanTouched = true; }, { once: true, passive: true }));
+  function escapeHTML(str) { return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function getVisitorId() {
+    let vid = localStorage.getItem('dh_vid');
+    if (!vid) { vid = 'dh_' + crypto.randomUUID(); localStorage.setItem('dh_vid', vid); }
+    return vid;
+  }
+  function handleSecretLogoTap() {
+    logoTapCount++;
+    clearTimeout(logoTapTimer);
+    if (logoTapCount >= 5) { logoTapCount = 0; openAdminPanel(); return; }
+    logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+  }
+  function setMcbStage(stage) {
+    mcbStage = stage;
+    const pill = document.getElementById('mcbIndicator');
+    pill.className = 'mcb-pill';
+    if (stage === 'NORMAL') { pill.textContent = 'MCB: NORMAL'; }
+    else if (stage === 'HALF') { pill.textContent = 'MCB: 90% LOAD'; pill.classList.add('warn'); }
+    else if (stage === 'SINGLE') { pill.textContent = 'MCB: 1-SYS ONLY'; pill.classList.add('warn'); }
+    else { pill.textContent = 'MCB: TRIPPED'; pill.classList.add('trip'); }
+  }
+  function recordSystemPressure(isErr) {
+    if (!isErr) return;
+    errorCount10s++;
+    if (errorCount10s >= 12) setMcbStage('TRIP');
+    else if (errorCount10s >= 8) setMcbStage('SINGLE');
+    else if (errorCount10s >= 5) setMcbStage('HALF');
+    setTimeout(() => { errorCount10s = Math.max(0, errorCount10s - 1); if (errorCount10s === 0 && mcbStage !== 'NORMAL') setMcbStage('NORMAL'); }, 20000);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) console.log('Dharohar Background Freeze: Active');
+  });
+  function switchTab(tabName, btnEl) {
+    ['store','vip','profile'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+    document.getElementById('tab-' + tabName).classList.remove('hidden');
+    if (btnEl) { document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active')); btnEl.classList.add('active'); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleSearchBar(btnEl) {
+    switchTab('store', btnEl);
+    const drawer = document.getElementById('searchDrawer');
+    drawer.classList.toggle('open');
+    if (drawer.classList.contains('open')) document.getElementById('instantSearchInput').focus();
+  }
+  function showAccessGranted() {
+    const ov = document.getElementById('accessOverlay');
+    ov.classList.add('show');
+    setTimeout(() => ov.classList.remove('show'), 1150);
+  }
+  // END PART 4C-1
